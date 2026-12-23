@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "role_id": "lab_assistant",
+  "title": "Laboratory assistant",
+  "revision": "1.0",
+  "purpose": "Training checklist for a virtual laboratory kit.",
+  "rules": [
+    "Use only fixed virtual training data.",
+    "Check quantities in the training kit.",
+    "Report missing quantities to the operator."
+  ],
+  "required_items": {"sample_tray": 1, "foam_cube": 3, "calibration_card": 1}
+}

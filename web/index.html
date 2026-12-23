@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEN1 Role Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0e151d;--panel:#17222d;--line:#314150;--text:#e6edf2;--muted:#a9bac7;--green:#73e5b3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}main{max-width:1120px;padding:36px 22px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}h1{font-size:30px;margin:0;letter-spacing:-.7px}small,.muted{color:var(--muted)}.mode{color:var(--green);border:1px solid #416c5b;border-radius:20px;padding:8px 12px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}.panel h2{margin:0 0 16px;font-size:19px}input[type=text],select{width:100%;margin:7px 0 18px;background:var(--bg);border:1px solid var(--line);padding:11px;color:var(--text);border-radius:7px;font:inherit}.rule{display:grid;grid-template-columns:1fr 95px 115px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);gap:10px}.rule input{accent-color:var(--green);width:18px;height:18px}.rule label{display:flex;align-items:center;gap:7px}.items{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.item{flex:1;min-width:105px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#121b24}.shape{display:block;width:25px;height:25px;margin-bottom:10px;background:#69affd;border-radius:5px}.sphere{border-radius:50%;background:#ffbf69}button{background:var(--green);border:none;color:#09241b;font:inherit;font-weight:700;border-radius:7px;padding:12px 18px;cursor:pointer;width:100%;margin:15px 0}button:disabled{opacity:.5;cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere;min-height:110px;margin:10px 0 0;background:var(--bg);border-radius:8px;padding:14px;color:#c3dfd8;font-size:13px}.journal{margin-top:18px}.events{margin:0;padding:0;list-style:none}.events li{display:flex;gap:12px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.events li:last-child{border:0}.blocked{color:#ffb1a7}.completed{color:var(--green)}.review_required{color:#ffcf80}@media(max-width:720px){.layout{grid-template-columns:1fr}header{align-items:flex-start;gap:10px;flex-direction:column}.rule{grid-template-columns:1fr 85px 100px}}
+</style></head>
+<body><main>
+<header><div><h1>GEN1 / Role Lab</h1><small>Role editor and rule checks</small></div><div class="mode">Synthetic data</div></header>
+<div class="layout"><section class="panel"><h2>Role profile</h2>
+<label for="name">Name</label><input id="name" type="text" maxlength="80" value="Laboratory assistant">
+<div class="rule"><small>Operation</small><small>Allowed</small><small>Review</small></div>
+<div id="rules"></div><p class="muted">Roles cannot add operations. All operations use synthetic data only.</p>
+</section>
+<section class="panel"><h2>Test run</h2><div class="items" id="items"></div>
+<label for="op">Operation</label><select id="op"><option value="count">Count items</option><option value="inspect">Inspect attributes</option><option value="classify">Classify items</option></select>
+<label><input id="review" type="checkbox"> Operator review (local demo)</label>
+<button id="run">Run check</button>
+<pre id="result" aria-live="polite">Waiting to run</pre>
+</section></div>
+<section class="panel journal"><h2>Test log</h2><ul class="events" id="events"><li class="muted">No entries in this session</li></ul></section>
+</main><script>
+"use strict";
+const labels={count:"Count",inspect:"Review",classify:"Classify"};
+const statuses={completed:"Completed",blocked:"Blocked",review_required:"Review required",error:"Error"};
+const $=id=>document.getElementById(id);
+for(const [id,label] of Object.entries(labels)){
+ const row=document.createElement("div");row.className="rule";
+ const name=document.createElement("span");name.textContent=label;row.append(name);
+ for(const [suffix,checked] of [["allow",true],["review",id==="inspect"]]){
+  const field=document.createElement("label"),input=document.createElement("input");input.type="checkbox";input.id=id+"-"+suffix;input.checked=checked;input.setAttribute("aria-label",label+" "+suffix);field.append(input);row.append(field);
+ }
+ $("rules").append(row);
+ const allow=$(id+"-allow"),review=$(id+"-review");
+ allow.addEventListener("change",()=>{if(!allow.checked)review.checked=false;review.disabled=!allow.checked});
+}
+let count=0;
+function addEvent(op,status){
+ if(!count)$("events").replaceChildren();
+ const li=document.createElement("li"),name=document.createElement("span"),out=document.createElement("span");name.textContent=new Date().toLocaleTimeString()+" · "+labels[op];out.textContent=statuses[status]||status;out.className=status;li.append(name,out);$("events").prepend(li);count++;
+}
+fetch("/api/demo").then(r=>r.json()).then(data=>{
+ for(const item of data.items){const box=document.createElement("div");box.className="item";const shape=document.createElement("span");shape.className="shape "+item.category;const strong=document.createElement("div");strong.textContent=item.id;box.append(shape,strong);$("items").append(box)}
+}).catch(()=>{$("result").textContent="Unable to load training data"});
+$("run").addEventListener("click",async()=>{
+ const operation=$("op").value,allowed_operations=Object.keys(labels).filter(id=>$(id+"-allow").checked),require_review=Object.keys(labels).filter(id=>$(id+"-review").checked),role={name:$("name").value,allowed_operations,require_review};
+ $("run").disabled=true;
+ try{
+  const response=await fetch("/api/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role,operation,review_checked:$("review").checked})});
+  const result=await response.json();$("result").textContent=JSON.stringify(result,null,2);addEvent(operation,result.status||"error");
+ }catch(error){$("result").textContent="Cannot connect to the local lab";addEvent(operation,"error")}
+ finally{$("review").checked=false;$("run").disabled=false}
+});
+</script></body></html>
