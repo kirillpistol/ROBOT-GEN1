@@ -15,8 +15,8 @@ Incomplete fictional records can be exported for review. Changing the selection,
 running a new check, or encountering a failed request invalidates the previous
 export until another successful review completes.
 
-There is no automatic saved history, upload, external service, report import, or
-server-side report directory. Exported files contain only locally displayed training
+There is no upload, external service, report import, or server-side report directory.
+Version 0.0.7 adds a separate browser-only summary history; full reports are not stored there. Exported files contain only locally displayed training
 data. They are demonstration results, not hardware readiness or safety certificates.
 
 ## Verification

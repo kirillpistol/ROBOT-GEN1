@@ -2,7 +2,7 @@
 
 Independent robotics software research project targeting the publicly documented Green research platform from Sber Robotics Center.
 
-The current v0.0.6 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
+The current v0.0.7 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
 
 ROBOT-GEN1 is independently developed. It is not commissioned, affiliated with, or endorsed by Sber; compatibility with the physical Green robot has not been established.
 
@@ -44,6 +44,8 @@ python -m unittest discover -s tests -v
 - `profiles/` — versioned training role documents.
 - `gen1/rolelab.py` — fixed synthetic data operations and role validation.
 - `gen1/server.py` — loopback-only demonstration HTTP server.
+- `web/history.html` — local fictional test summary history.
+- `web/training-history.js` — bounded browser-only summary storage.
 - `web/report-export.js` — local JSON downloads of displayed training reports.
 - `web/samples.html` — local fictional sample viewer.
 - `web/startup.html` — view and evaluate fixed training profiles.
@@ -56,7 +58,7 @@ python -m unittest discover -s tests -v
 All inputs and results refer to fixed synthetic training items. Role text is documentation,
 not executable instructions. The project does not connect to physical equipment, external
 services, or AI models. The review checkbox is a local demonstration, not authentication.
-The web server is not intended for public deployment. The session log resets on refresh.
+The web server is not intended for public deployment. The Role Lab session log resets on refresh; the separate training summary history is stored locally in the browser.
 GreenVLA and GreenSim have not been integrated.
 
 ## Green research reference
@@ -80,5 +82,16 @@ Open http://127.0.0.1:8765/samples for the fictional record viewer. See [docs/SA
 
 After a successful startup or sample review, select **Download JSON report** to save
 a versioned snapshot of the displayed fictional results. Incomplete and review-required
-results can also be exported. The browser manages the file location; no automatic
-history or server-side report storage is created. See [docs/REPORT_EXPORT.md](docs/REPORT_EXPORT.md).
+results can also be exported. The browser manages the file location; no server-side report storage is created. See [docs/REPORT_EXPORT.md](docs/REPORT_EXPORT.md).
+
+
+## Training history
+
+Open http://127.0.0.1:8765/history to view and filter the last 100 explicitly requested
+virtual checks completed in this browser. See [docs/TRAINING_HISTORY.md](docs/TRAINING_HISTORY.md).
+
+## Fire safety documentation project
+
+The independent [draft training documentation package](docs/fire-safety/README.md)
+contains a document register, manual paperwork review procedure, forms and change
+control. It is not executed by the application and makes no regulatory approval claim.

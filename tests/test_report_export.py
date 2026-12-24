@@ -52,6 +52,22 @@ class ReportExportTest(unittest.TestCase):
             self.get("/reports")
         self.assertEqual(error.exception.code, 404)
 
+    def test_history_page(self):
+        with self.get("/history") as response:
+            page = response.read()
+        self.assertIn(b'src="/training-history.js"', page)
+        self.assertIn(b'Last 100 manually requested', page)
+
+    def test_history_script(self):
+        with self.get("/training-history.js") as response:
+            self.assertEqual(response.headers.get_content_type(), "text/javascript")
+            self.assertIn(b"recordTrainingHistory", response.read())
+
+    def test_history_links_on_training_pages(self):
+        for url in ("/startup", "/samples"):
+            with self.get(url) as response:
+                self.assertIn(b'href="/history"', response.read())
+
     def test_existing_sample_api(self):
         with self.get("/api/sample-demo?case=invalid") as response:
             self.assertIn(b'"mode": "synthetic_local_only"', response.read())

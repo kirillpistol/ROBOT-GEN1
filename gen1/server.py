@@ -36,6 +36,12 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/samples":
             self.send_content(200, (ROOT / "web/samples.html").read_bytes(),
                               "text/html; charset=utf-8")
+        elif self.path == "/history":
+            self.send_content(200, (ROOT / "web/history.html").read_bytes(),
+                              "text/html; charset=utf-8")
+        elif self.path == "/training-history.js":
+            self.send_content(200, (ROOT / "web/training-history.js").read_bytes(),
+                              "text/javascript; charset=utf-8")
         elif self.path == "/report-export.js":
             self.send_content(200, (ROOT / "web/report-export.js").read_bytes(),
                               "text/javascript; charset=utf-8")

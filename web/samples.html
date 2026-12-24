@@ -31,7 +31,7 @@
 </head>
 <body>
 <main>
-  <nav><a href="/">Role Lab</a> &nbsp;·&nbsp; <a href="/startup">Startup profiles</a></nav>
+  <nav><a href="/">Role Lab</a> &nbsp;·&nbsp; <a href="/startup">Startup profiles</a> &nbsp;·&nbsp; <a href="/history">Training history</a></nav>
   <h1>Sample diagnostics</h1>
   <p class="muted">Fictional laboratory records. No physical sensors are connected.</p>
   <section class="panel">
@@ -65,6 +65,7 @@
   </section>
 </main>
 <script src="/report-export.js"></script>
+<script src="/training-history.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -76,7 +77,7 @@ function clearReport() {
   for (const id of ["valid", "missing", "invalid"]) $(id).textContent = "—";
   $("records").replaceChildren();
 }
-async function runReview() {
+async function runReview(recordHistory) {
   $("review").disabled = true;
   $("case").disabled = true;
   clearReport();
@@ -107,6 +108,14 @@ async function runReview() {
     currentExport = {selection: {case: testCase}, report: result};
     $("export").disabled = false;
     $("export-status").textContent = "Save this fictional report on your computer.";
+    if (recordHistory) {
+      try {
+        recordTrainingHistory("samples", currentExport.selection, currentExport.report);
+        $("export-status").textContent = "Training summary saved in local history. JSON export available.";
+      } catch {
+        $("export-status").textContent = "Local history unavailable. JSON export is still available.";
+      }
+    }
   } catch {
     clearReport();
     $("status").textContent = "Unable to validate the records.";
@@ -124,12 +133,12 @@ $("export").addEventListener("click", () => {
     $("export-status").textContent = "Unable to prepare the report.";
   }
 });
-$("review").addEventListener("click", runReview);
+$("review").addEventListener("click", () => runReview(true));
 $("case").addEventListener("change", () => {
   clearReport();
   $("status").textContent = "Validate records to review this case.";
 });
-runReview();
+runReview(false);
 </script>
 </body>
 </html>

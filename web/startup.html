@@ -30,7 +30,7 @@
 <body>
 <main>
   <header>
-    <nav><a href="/">Role Lab</a> &nbsp;·&nbsp; <a href="/samples">Sample diagnostics</a></nav>
+    <nav><a href="/">Role Lab</a> &nbsp;·&nbsp; <a href="/samples">Sample diagnostics</a> &nbsp;·&nbsp; <a href="/history">Training history</a></nav>
     <h1>Startup profiles</h1>
     <p class="muted">Local simulation — fictional training records only</p>
   </header>
@@ -64,6 +64,7 @@
   </div>
 </main>
 <script src="/report-export.js"></script>
+<script src="/training-history.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -89,7 +90,7 @@ function renderDiagnostics(diagnostics) {
     $("events").append(row);
   }
 }
-async function runCheck() {
+async function runCheck(recordHistory) {
   const role = $("profile").value;
   const testCase = $("test-case").value;
   $("run").disabled = true;
@@ -127,6 +128,14 @@ async function runCheck() {
     currentExport = {selection: {role, case: testCase}, report};
     $("export").disabled = false;
     $("export-status").textContent = "Save this fictional report on your computer.";
+    if (recordHistory) {
+      try {
+        recordTrainingHistory("startup", currentExport.selection, currentExport.report);
+        $("export-status").textContent = "Training summary saved in local history. JSON export available.";
+      } catch {
+        $("export-status").textContent = "Local history unavailable. JSON export is still available.";
+      }
+    }
   } catch {
     clearReport("Unable to complete the training check.");
   } finally {
@@ -148,7 +157,7 @@ async function loadProfiles() {
       $("profile").append(option);
     }
     $("profile").value = "fire_safety_assistant";
-    await runCheck();
+    await runCheck(false);
   } catch {
     clearReport("Unable to load training profiles.");
   }
@@ -162,7 +171,7 @@ $("export").addEventListener("click", () => {
     $("export-status").textContent = "Unable to prepare the report.";
   }
 });
-$("run").addEventListener("click", runCheck);
+$("run").addEventListener("click", () => runCheck(true));
 $("profile").addEventListener("change", () => clearReport("Run the check to load this profile."));
 $("test-case").addEventListener("change", () => clearReport("Run the check to evaluate this case."));
 loadProfiles();
