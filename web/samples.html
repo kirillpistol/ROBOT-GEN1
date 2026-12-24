@@ -46,8 +46,10 @@
         </select>
       </div>
       <button id="review">Validate records</button>
+      <button id="export" disabled>Download JSON report</button>
     </div>
     <p id="status" role="status">Waiting for review</p>
+    <p class="muted" id="export-status" role="status">Validate records to enable export.</p>
   </section>
   <section class="panel">
     <h2>Validation summary</h2>
@@ -62,10 +64,15 @@
     </table>
   </section>
 </main>
+<script src="/report-export.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+let currentExport = null;
 function clearReport() {
+  currentExport = null;
+  $("export").disabled = true;
+  $("export-status").textContent = "Validate records to enable export.";
   for (const id of ["valid", "missing", "invalid"]) $(id).textContent = "—";
   $("records").replaceChildren();
 }
@@ -75,7 +82,8 @@ async function runReview() {
   clearReport();
   $("status").textContent = "Reviewing fictional records…";
   try {
-    const query = new URLSearchParams({case: $("case").value});
+    const testCase = $("case").value;
+    const query = new URLSearchParams({case: testCase});
     const response = await fetch("/api/sample-demo?" + query);
     if (!response.ok) throw new Error("Sample validation failed");
     const result = await response.json();
@@ -96,6 +104,9 @@ async function runReview() {
     }
     $("status").textContent = result.status === "complete"
       ? "All fictional records are valid." : "One or more fictional records require review.";
+    currentExport = {selection: {case: testCase}, report: result};
+    $("export").disabled = false;
+    $("export-status").textContent = "Save this fictional report on your computer.";
   } catch {
     clearReport();
     $("status").textContent = "Unable to validate the records.";
@@ -104,6 +115,15 @@ async function runReview() {
     $("case").disabled = false;
   }
 }
+$("export").addEventListener("click", () => {
+  if (!currentExport) return;
+  try {
+    downloadTrainingReport("samples", currentExport.selection, currentExport.report);
+    $("export-status").textContent = "Download requested. Check your browser downloads.";
+  } catch {
+    $("export-status").textContent = "Unable to prepare the report.";
+  }
+});
 $("review").addEventListener("click", runReview);
 $("case").addEventListener("change", () => {
   clearReport();

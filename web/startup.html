@@ -42,6 +42,8 @@
       <label for="test-case">Training case</label>
       <select id="test-case"><option value="complete">Complete record</option><option value="missing">Missing record</option></select>
       <button id="run" disabled>Review and check</button>
+      <button id="export" disabled>Download JSON report</button>
+      <p class="muted" id="export-status" role="status">Run a check to enable export.</p>
     </section>
     <section>
       <h2 id="title">Training documentation</h2>
@@ -61,10 +63,15 @@
     </section>
   </div>
 </main>
+<script src="/report-export.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+let currentExport = null;
 function clearReport(message) {
+  currentExport = null;
+  $("export").disabled = true;
+  $("export-status").textContent = "Run a check to enable export.";
   $("title").textContent = "Training documentation";
   $("revision").textContent = "";
   $("purpose").textContent = "";
@@ -117,6 +124,9 @@ async function runCheck() {
     }
     $("status").textContent = report.status === "virtual_inventory_complete"
       ? "Fictional checklist complete" : "Fictional checklist incomplete";
+    currentExport = {selection: {role, case: testCase}, report};
+    $("export").disabled = false;
+    $("export-status").textContent = "Save this fictional report on your computer.";
   } catch {
     clearReport("Unable to complete the training check.");
   } finally {
@@ -143,6 +153,15 @@ async function loadProfiles() {
     clearReport("Unable to load training profiles.");
   }
 }
+$("export").addEventListener("click", () => {
+  if (!currentExport) return;
+  try {
+    downloadTrainingReport("startup", currentExport.selection, currentExport.report);
+    $("export-status").textContent = "Download requested. Check your browser downloads.";
+  } catch {
+    $("export-status").textContent = "Unable to prepare the report.";
+  }
+});
 $("run").addEventListener("click", runCheck);
 $("profile").addEventListener("change", () => clearReport("Run the check to load this profile."));
 $("test-case").addEventListener("change", () => clearReport("Run the check to evaluate this case."));

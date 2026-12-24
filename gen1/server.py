@@ -36,6 +36,9 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/samples":
             self.send_content(200, (ROOT / "web/samples.html").read_bytes(),
                               "text/html; charset=utf-8")
+        elif self.path == "/report-export.js":
+            self.send_content(200, (ROOT / "web/report-export.js").read_bytes(),
+                              "text/javascript; charset=utf-8")
         elif urlsplit(self.path).path == "/api/sample-demo":
             try:
                 query = parse_qs(urlsplit(self.path).query, strict_parsing=True)

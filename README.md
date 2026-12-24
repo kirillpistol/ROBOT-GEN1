@@ -2,7 +2,7 @@
 
 Independent robotics software research project targeting the publicly documented Green research platform from Sber Robotics Center.
 
-The current v0.0.5 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
+The current v0.0.6 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
 
 ROBOT-GEN1 is independently developed. It is not commissioned, affiliated with, or endorsed by Sber; compatibility with the physical Green robot has not been established.
 
@@ -44,6 +44,7 @@ python -m unittest discover -s tests -v
 - `profiles/` — versioned training role documents.
 - `gen1/rolelab.py` — fixed synthetic data operations and role validation.
 - `gen1/server.py` — loopback-only demonstration HTTP server.
+- `web/report-export.js` — local JSON downloads of displayed training reports.
 - `web/samples.html` — local fictional sample viewer.
 - `web/startup.html` — view and evaluate fixed training profiles.
 - `web/index.html` — role editor, test controls and session log.
@@ -73,3 +74,11 @@ The startup page displays the status and UTC event sequence of the current virtu
 ## Virtual sample diagnostics
 
 Open http://127.0.0.1:8765/samples for the fictional record viewer. See [docs/SAMPLE_VALIDATION.md](docs/SAMPLE_VALIDATION.md).
+
+
+## Local report exports
+
+After a successful startup or sample review, select **Download JSON report** to save
+a versioned snapshot of the displayed fictional results. Incomplete and review-required
+results can also be exported. The browser manages the file location; no automatic
+history or server-side report storage is created. See [docs/REPORT_EXPORT.md](docs/REPORT_EXPORT.md).
