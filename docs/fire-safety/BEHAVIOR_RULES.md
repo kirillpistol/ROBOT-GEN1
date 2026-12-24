@@ -1,6 +1,6 @@
 # FS-005 — Training information behavior rulebook
 
-Revision 0.1 | Draft for human review
+Revision 0.2 | Draft for human review
 
 ## Purpose
 
@@ -44,5 +44,6 @@ emergency procedure, equipment control, external notification or response is
 initiated by these examples. The package does not describe incident response
 or replace qualified emergency personnel.
 
-The existing simulation-only application remains unchanged by this document.
+This draft is not interpreted by the application. A separately implemented
+fixed-fixture demonstration is described in docs/FIRE_DOCUMENTATION_LAB.md.
 See FS-006 for example cards and FS-007 for the proposed review matrix.

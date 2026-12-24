@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEN1 — Fire documentation lab</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#101820;color:#eef3f6;font:15px system-ui,sans-serif}
+    main{max-width:980px;margin:auto;padding:32px 22px}
+    a{color:#7be4b7}
+    h1{font-size:30px;margin:12px 0 5px}
+    h2{font-size:18px;margin:0 0 12px}
+    p{line-height:1.55}.muted{color:#aabdc8}
+    .panel{background:#192632;border:1px solid #334656;border-radius:12px;padding:20px;margin-top:18px}
+    .controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+    label{display:block;color:#aabdc8;margin:0 0 7px}
+    select,button{padding:10px 12px;border-radius:7px;font:inherit}
+    select{background:#101820;color:#eef3f6;border:1px solid #465a69;max-width:100%}
+    button{background:#7be4b7;color:#10271c;border:0;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.5;cursor:default}
+    .scroll{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:10px 6px;border-bottom:1px solid #334656;text-align:left;vertical-align:top}
+    pre{background:#101820;padding:14px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+    details{min-width:100px}summary{cursor:pointer;color:#7be4b7}
+    @media(max-width:600px){.controls{align-items:stretch;flex-direction:column}select,button{width:100%}}
+  </style>
+</head>
+<body>
+<main>
+  <nav><a href="/">Role Lab</a> &nbsp;·&nbsp; <a href="/startup">Startup profiles</a> &nbsp;·&nbsp; <a href="/history">Training history</a></nav>
+  <h1>Fire documentation lab</h1>
+  <p class="muted">Fixed fictional paperwork checks only. No live incident data or equipment control.</p>
+  <section class="panel">
+    <h2>Run a training check</h2>
+    <div class="controls">
+      <div>
+        <label for="case">Training card</label>
+        <select id="case">
+          <option value="all">All eight cards</option>
+          <option value="SC-001">SC-001 — Complete paperwork</option>
+          <option value="SC-002">SC-002 — Missing document</option>
+          <option value="SC-003">SC-003 — Invalid field format</option>
+          <option value="SC-004">SC-004 — Conflicting revisions</option>
+          <option value="SC-005">SC-005 — Fictional statement A</option>
+          <option value="SC-006">SC-006 — Fictional statement B</option>
+          <option value="SC-007">SC-007 — Reference unavailable</option>
+          <option value="SC-008">SC-008 — Undocumented example</option>
+        </select>
+      </div>
+      <button id="run">Run documentation check</button>
+    </div>
+    <p id="status" role="status">Select a card to begin.</p>
+  </section>
+  <section class="panel">
+    <h2>Information results</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Card</th><th>Finding</th><th>Report</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+    <p class="muted">Results describe only the fixed training paperwork. They are not action instructions or readiness assessments.</p>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+async function runCheck() {
+  $("run").disabled = true;
+  $("case").disabled = true;
+  $("results").replaceChildren();
+  $("status").textContent = "Checking fictional records…";
+  try {
+    const query = new URLSearchParams({case: $("case").value});
+    const response = await fetch("/api/fire-docs-demo?" + query);
+    if (!response.ok) throw new Error("Training check failed");
+    const result = await response.json();
+    if (result.mode !== "synthetic_local_only") throw new Error("Unexpected report mode");
+    const reports = result.reports || [result];
+    for (const report of reports) {
+      const row = document.createElement("tr");
+      const label = document.createElement("td");
+      label.textContent = report.case + " — " + report.title;
+      const finding = document.createElement("td");
+      finding.textContent = report.status;
+      const reportCell = document.createElement("td");
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "View details";
+      const pre = document.createElement("pre");
+      pre.textContent = JSON.stringify(report, null, 2);
+      details.append(summary, pre);
+      reportCell.append(details);
+      row.append(label, finding, reportCell);
+      $("results").append(row);
+    }
+    $("status").textContent = "Returned " + reports.length + " fictional documentation report(s).";
+  } catch {
+    $("results").replaceChildren();
+    $("status").textContent = "Unable to evaluate the selected training card.";
+  } finally {
+    $("run").disabled = false;
+    $("case").disabled = false;
+  }
+}
+$("run").addEventListener("click", runCheck);
+$("case").addEventListener("change", () => {
+  $("results").replaceChildren();
+  $("status").textContent = "Run the check to display the selected card.";
+});
+</script>
+</body>
+</html>

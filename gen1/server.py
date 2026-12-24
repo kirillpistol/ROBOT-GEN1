@@ -7,6 +7,7 @@ from gen1.rolelab import DEFAULT_ROLE, ITEMS, Role, RoleError, evaluate
 from gen1.startup import SUPPORTED_ROLES, load_profile
 from gen1.diagnostics import diagnose_training_check
 from gen1.sample_validation import sample_report
+from gen1.fire_documentation_lab import evaluate_case, evaluate_all
 
 PORT = 8765
 MAX_BODY = 8192
@@ -36,6 +37,18 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/samples":
             self.send_content(200, (ROOT / "web/samples.html").read_bytes(),
                               "text/html; charset=utf-8")
+        elif self.path == "/fire-docs":
+            self.send_content(200, (ROOT / "web/fire-docs.html").read_bytes(),
+                              "text/html; charset=utf-8")
+        elif urlsplit(self.path).path == "/api/fire-docs-demo":
+            try:
+                query = parse_qs(urlsplit(self.path).query, strict_parsing=True)
+                if set(query) != {"case"} or len(query["case"]) != 1:
+                    raise ValueError("Invalid fictional documentation query")
+                case = query["case"][0]
+                self.send_content(200, evaluate_all() if case == "all" else evaluate_case(case))
+            except ValueError:
+                self.send_content(400, {"error": "Invalid fictional documentation case"})
         elif self.path == "/history":
             self.send_content(200, (ROOT / "web/history.html").read_bytes(),
                               "text/html; charset=utf-8")

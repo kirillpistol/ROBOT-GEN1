@@ -1,10 +1,11 @@
 # FS-007 — Situation review matrix
 
-Revision 0.1 | Draft for human review
+Revision 0.2 | Draft for human review
 
-This is a proposed document-level test matrix. It has not been executed against
-a physical robot or an automated simulation of fire response. Status values are
-illustrative expected labels, not new runtime API states.
+This is a document-level review matrix. The fixed fictional case outputs are
+now covered by automated software tests in gen1.fire_documentation_lab. The
+planned status refers to human document review only; no physical robot or fire
+response simulation has been tested. The labels describe paperwork findings.
 
 | Test ID | Card | Check | Expected information result | Status |
 | --- | --- | --- | --- | --- |
@@ -24,7 +25,7 @@ illustrative expected labels, not new runtime API states.
 - Missing values are not silently replaced.
 - Ordinary documentation validation requires no repeated manual confirmation.
 - No review outcome implies approval for physical action.
-- A reviewer records actual results separately; planned checks are not claimed as passed.
+- A reviewer records human document review separately; planned reviews are not claimed as passed.
 
 ## Result form
 

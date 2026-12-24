@@ -37,7 +37,7 @@ test("stores only fixed summary fields and keeps newest entry first", () => {
   assert.equal(entries[0].role, null);
   assert.equal(entries[1].role, "lab_assistant");
   assert.equal(entries[1].status, "virtual_inventory_incomplete");
-  assert.equal(entries[1].application_version, "0.0.7");
+  assert.equal(entries[1].application_version, "0.0.8");
   assert.ok(entries[0].recorded_at_utc.endsWith("Z"));
   assert.equal(Object.keys(entries[0]).length, 7);
   assert.ok(!("records" in entries[0]) && !("rules_for_review" in entries[1]));
@@ -132,4 +132,13 @@ test("samples page records manual reviews, not its initial example or a failed r
   await doc.getElementById("review").events.click();
   assert.equal(ctx.readTrainingHistory().length, 1);
   assert.equal(doc.getElementById("export").disabled, true);
+});
+
+test("prior v0.0.7 entries remain readable after update", () => {
+  const {record, read, storage, key} = setup();
+  const saved = record("samples", {case: "complete"}, complete);
+  storage.setItem(key, JSON.stringify([{...saved, application_version: "0.0.7"}]));
+  assert.equal(read()[0].application_version, "0.0.7");
+  record("samples", {case: "complete"}, complete);
+  assert.deepEqual(Array.from(read(), entry => entry.application_version), ["0.0.8", "0.0.7"]);
 });

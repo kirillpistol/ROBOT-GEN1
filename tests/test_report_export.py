@@ -1,5 +1,6 @@
 """HTTP regression checks for the local JSON download interface."""
 import threading
+import json
 import unittest
 from http.server import HTTPServer
 from urllib.error import HTTPError
@@ -67,6 +68,28 @@ class ReportExportTest(unittest.TestCase):
         for url in ("/startup", "/samples"):
             with self.get(url) as response:
                 self.assertIn(b'href="/history"', response.read())
+
+    def test_fire_documentation_page(self):
+        with self.get("/fire-docs") as response:
+            self.assertIn(b"All eight cards", response.read())
+
+    def test_fire_documentation_batch(self):
+        with self.get("/api/fire-docs-demo?case=all") as response:
+            report = json.load(response)
+        self.assertEqual(len(report["reports"]), 8)
+        self.assertEqual(report["reports"][0]["status"], "paperwork_complete")
+
+    def test_fire_documentation_single(self):
+        with self.get("/api/fire-docs-demo?case=SC-004") as response:
+            report = json.load(response)
+        self.assertEqual(report["status"], "conflict_recorded")
+
+    def test_fire_documentation_rejects_invalid_query(self):
+        for query in ("", "case=missing", "case=SC-001&case=SC-002",
+                      "case=SC-001&extra=value", "case="):
+            with self.subTest(query=query), self.assertRaises(HTTPError) as error:
+                self.get("/api/fire-docs-demo?" + query)
+            self.assertEqual(error.exception.code, 400)
 
     def test_existing_sample_api(self):
         with self.get("/api/sample-demo?case=invalid") as response:

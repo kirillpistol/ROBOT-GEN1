@@ -2,7 +2,7 @@
 
 Independent robotics software research project targeting the publicly documented Green research platform from Sber Robotics Center.
 
-The current v0.0.7 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
+The current v0.0.8 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
 
 ROBOT-GEN1 is independently developed. It is not commissioned, affiliated with, or endorsed by Sber; compatibility with the physical Green robot has not been established.
 
@@ -38,6 +38,8 @@ python -m unittest discover -s tests -v
 
 ## Source layout
 
+- `gen1/fire_documentation_lab.py` — execution of eight fixed fictional paperwork cases.
+- `web/fire-docs.html` — local fictional documentation test screen.
 - `gen1/sample_validation.py` — validation of fixed fictional laboratory records.
 - `gen1/diagnostics.py` — current virtual check diagnostics and event reports.
 - `gen1/startup.py` — local, read-only virtual inventory checks.
@@ -95,3 +97,17 @@ virtual checks completed in this browser. See [docs/TRAINING_HISTORY.md](docs/TR
 The independent [draft training documentation package](docs/fire-safety/README.md)
 contains a document register, manual paperwork review procedure, forms and change
 control. It is not executed by the application and makes no regulatory approval claim.
+
+
+## Executable fire documentation lab
+
+Run one fixed fictional paperwork case or all eight:
+
+```bash
+python -m gen1.fire_documentation_lab --case SC-001
+python -m gen1.fire_documentation_lab --all
+```
+
+Open http://127.0.0.1:8765/fire-docs after starting the local server. Results are
+computed automatically from the built-in examples. The draft paperwork documents
+are not interpreted as instructions. See [docs/FIRE_DOCUMENTATION_LAB.md](docs/FIRE_DOCUMENTATION_LAB.md).
