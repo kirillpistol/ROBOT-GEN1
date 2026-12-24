@@ -1,6 +1,6 @@
 # Information behavior rulebook
 
-> GRESS v1.0 Draft · 2026-12-24 · Review only
+> GRESS v1.0 · Effective 2026-12-24 · Approved internal standard
 
 Для текущих фиктивных данных применяется таблица принятия информационных решений.
 

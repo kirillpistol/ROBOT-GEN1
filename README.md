@@ -134,3 +134,10 @@ the current QA report. See [docs/FIRE_LAB_REGRESSION.md](docs/FIRE_LAB_REGRESSIO
 See [docs/DEMO_RELEASE.md](docs/DEMO_RELEASE.md) for the unified workspace and
 acceptance checklist. The documentation library at /documentation displays
 bundled documents as read-only text. All previous local pages remain available.
+
+## Engineering and security standard
+
+[GRESS v1.0](docs/engineering/README.md) is the owner-approved internal engineering
+and security standard for GEN1. See the [approval record](docs/engineering/APPROVAL.md)
+and [QA baseline](docs/engineering/testing/QA_BASELINE_001.md) for the applicable
+scope and recorded software test results.

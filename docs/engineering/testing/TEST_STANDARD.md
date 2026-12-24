@@ -1,6 +1,6 @@
 # Test standard and evidence
 
-> GRESS v1.0 Draft · 2026-12-24 · Review only
+> GRESS v1.0 · Effective 2026-12-24 · Approved internal standard
 
 ## Уровни
 1. Обзор документации и требований без запуска.
@@ -20,7 +20,8 @@ PLANNED — не запускалось; PASS — соответствует в�
 ```bash
 python --version
 python -m unittest discover -s tests -v
+node --test tests/*.test.js
 python -m gen1.fire_lab_regression
 ```
-Команды приведены из README/регрессионной документации; здесь не запускались. JS тесты присутствуют, но перед запуском необходимо уточнить поддерживаемый runner и команды. Не запускать неизвестный сторонний код.
+Первый подтверждённый прогон Python, Node.js и регрессии зарегистрирован в [QA-BASELINE-001](QA_BASELINE_001.md). В Windows при необходимости передавайте Node.js список файлов тестов явно. Запускать только проверенные тесты собственного проекта.
 Отдельно проверять UI по docs/DEMO_RELEASE.md. Запуск тестов не означает физическую безопасность.

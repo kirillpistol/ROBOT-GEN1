@@ -1,6 +1,6 @@
 # Security audit procedure
 
-> GRESS v1.0 Draft · 2026-12-24 · Review only
+> GRESS v1.0 · Effective 2026-12-24 · Approved internal standard
 
 Цель — защищённость собственного GEN1. Внешние репозитории: исключительно документационное исследование; исходные модели, стенды и прошивки не сканировались.
 

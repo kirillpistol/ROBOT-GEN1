@@ -1,6 +1,6 @@
 # Safety risk register
 
-> GRESS v1.0 Draft · 2026-12-24 · Review only
+> GRESS v1.0 · Effective 2026-12-24 · Approved internal standard
 
 Предварительные гипотезы опасностей для планирования, не результаты испытаний.
 

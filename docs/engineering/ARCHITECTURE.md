@@ -1,6 +1,6 @@
 # Architecture: current vs target
 
-> GRESS v1.0 Draft · 2026-12-24 · Review only
+> GRESS v1.0 · Effective 2026-12-24 · Approved internal standard
 
 ## AS-IS (по README и docs/ARCHITECTURE.md)
 ```mermaid
