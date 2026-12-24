@@ -2,7 +2,9 @@
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
 from gen1.rolelab import DEFAULT_ROLE, ITEMS, Role, RoleError, evaluate
+from gen1.startup import SUPPORTED_ROLES, load_profile, training_report
 
 PORT = 8765
 MAX_BODY = 8192
@@ -27,6 +29,23 @@ class Handler(BaseHTTPRequestHandler):
             self.send_content(403, {"error": "Local demo host required"})
         elif self.path == "/":
             self.send_content(200, (ROOT / "web/index.html").read_bytes(), "text/html; charset=utf-8")
+        elif self.path == "/startup":
+            self.send_content(200, (ROOT / "web/startup.html").read_bytes(), "text/html; charset=utf-8")
+        elif self.path == "/api/training-profiles":
+            try:
+                profiles = [load_profile(role_id) for role_id in sorted(SUPPORTED_ROLES)]
+                self.send_content(200, [{"role_id": p.role_id, "title": p.title, "revision": p.revision}
+                                       for p in profiles])
+            except (OSError, ValueError):
+                self.send_content(400, {"error": "A training profile could not be loaded"})
+        elif urlsplit(self.path).path == "/api/startup-demo":
+            try:
+                query = parse_qs(urlsplit(self.path).query, strict_parsing=True)
+                if set(query) != {"role", "case"} or any(len(v) != 1 for v in query.values()):
+                    raise ValueError("Invalid training query")
+                self.send_content(200, training_report(query["role"][0], query["case"][0]))
+            except (OSError, ValueError):
+                self.send_content(400, {"error": "Invalid training profile or case"})
         elif self.path == "/api/demo":
             self.send_content(200, {"role": DEFAULT_ROLE, "items": ITEMS, "mode": "synthetic-only"})
         else:

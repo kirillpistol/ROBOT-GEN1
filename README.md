@@ -1,6 +1,6 @@
 # ROBOT-GEN1
 
-Local, simulation-only role validation and startup checklist prototype (v0.0.2).
+Local, simulation-only role validation and startup checklist prototype (v0.0.3).
 
 ## Requirements
 
@@ -22,7 +22,9 @@ Exit codes: 0 = virtual inventory complete; 2 = missing entries; 1 = invalid pro
 python -m gen1.server
 ```
 
-Open http://127.0.0.1:8765.
+Open http://127.0.0.1:8765 or http://127.0.0.1:8765/startup for the training profile menu.
+
+The fire safety assistant profile is a fictional documentation checklist, not a firefighting controller.
 
 ## Tests
 
@@ -36,6 +38,7 @@ python -m unittest discover -s tests -v
 - `profiles/` — versioned training role documents.
 - `gen1/rolelab.py` — fixed synthetic data operations and role validation.
 - `gen1/server.py` — loopback-only demonstration HTTP server.
+- `web/startup.html` — view and evaluate fixed training profiles.
 - `web/index.html` — role editor, test controls and session log.
 - `tests/` — automated checks.
 - `docs/` — architecture and startup documentation.

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "role_id": "fire_safety_assistant",
+  "title": "Fire safety assistant (training)",
+  "revision": "1.0",
+  "purpose": "Review fictional fire-safety paperwork in a local training exercise.",
+  "rules": [
+    "Use only synthetic training records.",
+    "Review the training notice and incident report form.",
+    "Report missing documentation for operator review.",
+    "Do not interpret the report as permission to operate equipment or enter an incident area."
+  ],
+  "required_items": {
+    "safety_notice": 1,
+    "incident_form": 1,
+    "notebook": 1
+  }
+}

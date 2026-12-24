@@ -18,7 +18,8 @@ equipment; every result refers exclusively to fictional training records.
 
 ## Profiles
 
-`profiles/lab_assistant.json` and `profiles/inventory_assistant.json`.
+`profiles/lab_assistant.json`, `profiles/inventory_assistant.json`, and
+`profiles/fire_safety_assistant.json`. The latter reviews fictional safety paperwork.
 
 `revision` identifies the document revision; `schema_version` identifies the
 data format. The supported training catalog is fixed in the application.

@@ -16,14 +16,17 @@ CATALOG = {
     "calibration_card": "Training calibration card",
     "label_sheet": "Label sheet",
     "notebook": "Notebook",
+    "safety_notice": "Training safety notice",
+    "incident_form": "Training incident report form",
 }
 SUPPORTED_ROLES = {
     "lab_assistant": {"sample_tray", "foam_cube", "calibration_card"},
     "inventory_assistant": {"label_sheet", "notebook", "sample_tray"},
+    "fire_safety_assistant": {"safety_notice", "incident_form", "notebook"},
 }
 EXAMPLE_INVENTORY = {
     "sample_tray": 1, "foam_cube": 3, "calibration_card": 1,
-    "label_sheet": 1, "notebook": 1,
+    "label_sheet": 1, "notebook": 1, "safety_notice": 1, "incident_form": 1,
 }
 
 class ProfileError(ValueError):
@@ -118,17 +121,23 @@ def check_inventory(profile: Profile, inventory: Any) -> dict:
         "status": "virtual_inventory_complete" if complete else "virtual_inventory_incomplete",
     }
 
+def training_report(role_id: str, case: str) -> dict:
+    if case not in {"complete", "missing"}:
+        raise ProfileError("Unknown training case.")
+    profile = load_profile(role_id)
+    inventory = dict(EXAMPLE_INVENTORY)
+    if case == "missing":
+        missing_key = profile.required_items[0][0]
+        inventory[missing_key] = 0
+    return check_inventory(profile, inventory)
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="GEN1 virtual training inventory check")
     parser.add_argument("--role", choices=SUPPORTED_ROLES, default="lab_assistant")
     parser.add_argument("--case", choices=("complete", "missing"), default="complete")
     args = parser.parse_args()
     try:
-        profile = load_profile(args.role)
-        example = dict(EXAMPLE_INVENTORY)
-        if args.case == "missing":
-            example["sample_tray"] = 0
-        report = check_inventory(profile, example)
+        report = training_report(args.role, args.case)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0 if report["status"] == "virtual_inventory_complete" else 2
     except (OSError, ValueError) as error:
