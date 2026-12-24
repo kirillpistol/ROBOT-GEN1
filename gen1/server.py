@@ -8,6 +8,7 @@ from gen1.startup import SUPPORTED_ROLES, load_profile
 from gen1.diagnostics import diagnose_training_check
 from gen1.sample_validation import sample_report
 from gen1.fire_documentation_lab import evaluate_case, evaluate_all
+from gen1.fire_lab_regression import run_regression
 
 PORT = 8765
 MAX_BODY = 8192
@@ -37,6 +38,11 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/samples":
             self.send_content(200, (ROOT / "web/samples.html").read_bytes(),
                               "text/html; charset=utf-8")
+        elif self.path == "/fire-docs-qa":
+            self.send_content(200, (ROOT / "web/fire-docs-qa.html").read_bytes(),
+                              "text/html; charset=utf-8")
+        elif self.path == "/api/fire-docs-qa":
+            self.send_content(200, run_regression())
         elif self.path == "/fire-docs":
             self.send_content(200, (ROOT / "web/fire-docs.html").read_bytes(),
                               "text/html; charset=utf-8")

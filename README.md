@@ -2,7 +2,7 @@
 
 Independent robotics software research project targeting the publicly documented Green research platform from Sber Robotics Center.
 
-The current v0.0.8 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
+The current v0.0.9 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
 
 ROBOT-GEN1 is independently developed. It is not commissioned, affiliated with, or endorsed by Sber; compatibility with the physical Green robot has not been established.
 
@@ -38,6 +38,8 @@ python -m unittest discover -s tests -v
 
 ## Source layout
 
+- `gen1/fire_lab_regression.py` — software regression report for the fixed fictional fixture matrix.
+- `web/fire-docs-qa.html` — local regression result viewer and JSON export.
 - `gen1/fire_documentation_lab.py` — execution of eight fixed fictional paperwork cases.
 - `web/fire-docs.html` — local fictional documentation test screen.
 - `gen1/sample_validation.py` — validation of fixed fictional laboratory records.
@@ -111,3 +113,14 @@ python -m gen1.fire_documentation_lab --all
 Open http://127.0.0.1:8765/fire-docs after starting the local server. Results are
 computed automatically from the built-in examples. The draft paperwork documents
 are not interpreted as instructions. See [docs/FIRE_DOCUMENTATION_LAB.md](docs/FIRE_DOCUMENTATION_LAB.md).
+
+
+## Fire documentation regression tests
+
+```bash
+python -m gen1.fire_lab_regression
+```
+
+Open http://127.0.0.1:8765/fire-docs-qa after starting the local server.
+Run all eight fixture checks, compare expected and actual output, and download
+the current QA report. See [docs/FIRE_LAB_REGRESSION.md](docs/FIRE_LAB_REGRESSION.md).

@@ -91,6 +91,16 @@ class ReportExportTest(unittest.TestCase):
                 self.get("/api/fire-docs-demo?" + query)
             self.assertEqual(error.exception.code, 400)
 
+    def test_fire_documentation_regression_page(self):
+        with self.get("/fire-docs-qa") as response:
+            self.assertIn(b"Run all tests", response.read())
+
+    def test_fire_documentation_regression_report(self):
+        with self.get("/api/fire-docs-qa") as response:
+            report = json.load(response)
+        self.assertEqual(report["summary"], {"total": 8, "passed": 8, "failed": 0})
+        self.assertEqual(report["kind"], "fire_documentation_qa")
+
     def test_existing_sample_api(self):
         with self.get("/api/sample-demo?case=invalid") as response:
             self.assertIn(b'"mode": "synthetic_local_only"', response.read())
