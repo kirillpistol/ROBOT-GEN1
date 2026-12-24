@@ -4,7 +4,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 from gen1.rolelab import DEFAULT_ROLE, ITEMS, Role, RoleError, evaluate
-from gen1.startup import SUPPORTED_ROLES, load_profile, training_report
+from gen1.startup import SUPPORTED_ROLES, load_profile
+from gen1.diagnostics import diagnose_training_check
 
 PORT = 8765
 MAX_BODY = 8192
@@ -43,7 +44,9 @@ class Handler(BaseHTTPRequestHandler):
                 query = parse_qs(urlsplit(self.path).query, strict_parsing=True)
                 if set(query) != {"role", "case"} or any(len(v) != 1 for v in query.values()):
                     raise ValueError("Invalid training query")
-                self.send_content(200, training_report(query["role"][0], query["case"][0]))
+                report = diagnose_training_check(query["role"][0], query["case"][0])
+                code = 400 if report["status"] == "training_check_rejected" else 200
+                self.send_content(code, report)
             except (OSError, ValueError):
                 self.send_content(400, {"error": "Invalid training profile or case"})
         elif self.path == "/api/demo":

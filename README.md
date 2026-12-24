@@ -2,7 +2,7 @@
 
 Independent robotics software research project targeting the publicly documented Green research platform from Sber Robotics Center.
 
-The current v0.0.3 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
+The current v0.0.4 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
 
 ROBOT-GEN1 is independently developed. It is not commissioned, affiliated with, or endorsed by Sber; compatibility with the physical Green robot has not been established.
 
@@ -38,6 +38,7 @@ python -m unittest discover -s tests -v
 
 ## Source layout
 
+- `gen1/diagnostics.py` — current virtual check diagnostics and event reports.
 - `gen1/startup.py` — local, read-only virtual inventory checks.
 - `profiles/` — versioned training role documents.
 - `gen1/rolelab.py` — fixed synthetic data operations and role validation.
@@ -62,3 +63,7 @@ See [docs/GREEN_RESEARCH.md](docs/GREEN_RESEARCH.md) for public source reference
 ## Licensing status
 
 See [NOTICE.md](NOTICE.md). A commercial licensing model is under consideration; no general license is granted by this notice.
+
+## Training diagnostics
+
+The startup page displays the status and UTC event sequence of the current virtual checklist review. See [docs/DIAGNOSTICS.md](docs/DIAGNOSTICS.md).

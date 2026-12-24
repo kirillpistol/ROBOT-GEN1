@@ -21,6 +21,9 @@
     table{width:100%;border-collapse:collapse;font-size:13px}
     th,td{padding:9px 5px;border-bottom:1px solid #334656;text-align:left}
     td:not(:first-child),th:not(:first-child){text-align:right}
+    #diagnostics{margin-top:22px;border-top:1px solid #334656;padding-top:16px}
+    #events{margin:8px 0;padding-left:20px;line-height:1.55}
+    #events li{margin:6px 0}
     @media(max-width:700px){.layout{grid-template-columns:1fr}}
   </style>
 </head>
@@ -50,6 +53,11 @@
         <thead><tr><th>Training item</th><th>Required</th><th>Observed</th><th>Missing</th></tr></thead>
         <tbody id="checklist"></tbody>
       </table>
+      <div id="diagnostics">
+        <h2>Check diagnostics</h2>
+        <p id="diagnostic-state" class="muted">No check yet</p>
+        <ol id="events"></ol>
+      </div>
     </section>
   </div>
 </main>
@@ -63,6 +71,16 @@ function clearReport(message) {
   $("rules").replaceChildren();
   $("checklist").replaceChildren();
   $("status").textContent = message;
+  $("diagnostic-state").textContent = "No check yet";
+  $("events").replaceChildren();
+}
+function renderDiagnostics(diagnostics) {
+  $("diagnostic-state").textContent = "Virtual check state: " + diagnostics.state;
+  for (const event of diagnostics.events) {
+    const row = document.createElement("li");
+    row.textContent = event.stage + " — " + event.message;
+    $("events").append(row);
+  }
 }
 async function runCheck() {
   const role = $("profile").value;
@@ -74,8 +92,12 @@ async function runCheck() {
   try {
     const query = new URLSearchParams({role, case: testCase});
     const response = await fetch("/api/startup-demo?" + query);
-    if (!response.ok) throw new Error("Training check failed");
     const report = await response.json();
+    if (report.diagnostics) renderDiagnostics(report.diagnostics);
+    if (!response.ok) {
+      $("status").textContent = "Training check rejected.";
+      return;
+    }
     $("title").textContent = report.role;
     $("revision").textContent = "Document revision " + report.revision;
     $("purpose").textContent = report.purpose;
