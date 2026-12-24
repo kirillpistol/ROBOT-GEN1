@@ -58,3 +58,7 @@ GreenVLA and GreenSim have not been integrated.
 ## Green research reference
 
 See [docs/GREEN_RESEARCH.md](docs/GREEN_RESEARCH.md) for public source references and compatibility status.
+
+## Licensing status
+
+See [NOTICE.md](NOTICE.md). A commercial licensing model is under consideration; no general license is granted by this notice.
