@@ -1,6 +1,6 @@
 # Functional safety requirements
 
-> GRESS v1.0 Draft · 2026-12-24 · Review only
+> GRESS v1.0 · Effective 2026-12-24 · Approved internal standard
 
 ## Фактическая область
 GEN1 — программная демонстрация без исполнительных механизмов, датчиков и управляющих интерфейсов. Для неё обязательны только software containment и корректность информации. Никаких процедур реального тушения или физического управления.

@@ -1,6 +1,6 @@
 # Research and benchmarks
 
-> GRESS v1.0 Draft · 2026-12-24 · Review only
+> GRESS v1.0 · Effective 2026-12-24 · Approved internal standard
 
 Используются концепции из публичных материалов, не копирование прошивки или закрытых систем. Ссылки — в [SOURCES](SOURCES.md). Активные проверки внешних платформ запрещены без отдельного разрешения.
 

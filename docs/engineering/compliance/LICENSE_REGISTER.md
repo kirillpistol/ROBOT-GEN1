@@ -1,6 +1,6 @@
 # Licenses and third-party material
 
-> GRESS v1.0 Draft · 2026-12-24 · Review only
+> GRESS v1.0 · Effective 2026-12-24 · Approved internal standard
 
 Текущий NOTICE.md проекта прямо указывает: общей open-source или коммерческой лицензии нет. Публичность репозитория не рассматриваем как свободное разрешение на коммерческое распространение. Этот пакет не меняет NOTICE и не предоставляет дополнительных прав.
 

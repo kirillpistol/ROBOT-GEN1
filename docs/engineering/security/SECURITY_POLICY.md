@@ -1,6 +1,6 @@
 # Security policy
 
-> GRESS v1.0 Draft · 2026-12-24 · Review only
+> GRESS v1.0 · Effective 2026-12-24 · Approved internal standard
 
 ## SEC-01—SEC-08
 - SEC-01: на этапе GEN1 сохранять локальное исполнение и синтетические данные.
