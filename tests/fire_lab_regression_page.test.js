@@ -11,7 +11,7 @@ function setup() {
   let failedRequest = false, blob;
   const report = {
     mode: "synthetic_local_only", kind: "fire_documentation_qa",
-    application_version: "0.0.9", matrix_revision: "0.2",
+    application_version: "0.1.0", matrix_revision: "0.2",
     generated_at_utc: "2026-01-01T00:00:00.000+00:00",
     summary: {total: 2, passed: 1, failed: 1},
     results: [

@@ -101,6 +101,34 @@ class ReportExportTest(unittest.TestCase):
         self.assertEqual(report["summary"], {"total": 8, "passed": 8, "failed": 0})
         self.assertEqual(report["kind"], "fire_documentation_qa")
 
+    def test_dashboard_links_to_existing_pages(self):
+        with self.get("/dashboard") as response:
+            page = response.read()
+        for destination in ("/", "/startup", "/samples", "/fire-docs",
+                            "/fire-docs-qa", "/history", "/documentation"):
+            with self.subTest(destination=destination):
+                self.assertIn(f'href="{destination}"'.encode(), page)
+                with self.get(destination) as response:
+                    self.assertEqual(response.status, 200)
+
+    def test_document_library_catalog(self):
+        with self.get("/api/documents") as response:
+            catalog = json.load(response)
+        self.assertEqual(len(catalog), 17)
+        self.assertIn("fs-005", [entry["id"] for entry in catalog])
+
+    def test_document_library_preview(self):
+        with self.get("/api/document?id=fs-005") as response:
+            report = json.load(response)
+        self.assertEqual(report["format"], "markdown_text")
+        self.assertIn("Draft for human review", report["text"])
+
+    def test_document_library_rejects_unknown_selection(self):
+        for query in ("", "id=unknown", "id=fs-005&id=fs-006", "id=fs-005&extra=value"):
+            with self.subTest(query=query), self.assertRaises(HTTPError) as error:
+                self.get("/api/document?" + query)
+            self.assertEqual(error.exception.code, 400)
+
     def test_existing_sample_api(self):
         with self.get("/api/sample-demo?case=invalid") as response:
             self.assertIn(b'"mode": "synthetic_local_only"', response.read())

@@ -2,7 +2,7 @@
 
 Independent robotics software research project targeting the publicly documented Green research platform from Sber Robotics Center.
 
-The current v0.0.9 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
+The current v0.1.0 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
 
 ROBOT-GEN1 is independently developed. It is not commissioned, affiliated with, or endorsed by Sber; compatibility with the physical Green robot has not been established.
 
@@ -26,7 +26,7 @@ Exit codes: 0 = virtual inventory complete; 2 = missing entries; 1 = invalid pro
 python -m gen1.server
 ```
 
-Open http://127.0.0.1:8765 or http://127.0.0.1:8765/startup for the training profile menu.
+Open http://127.0.0.1:8765/dashboard for the demonstration workspace. The original Role Lab remains available at /.
 
 The fire safety assistant profile is a fictional documentation checklist, not a firefighting controller.
 
@@ -38,6 +38,9 @@ python -m unittest discover -s tests -v
 
 ## Source layout
 
+- `gen1/document_library.py` — read-only bundled documentation catalog.
+- `web/dashboard.html` — demonstration workspace navigation.
+- `web/documentation.html` — read-only Markdown source viewer.
 - `gen1/fire_lab_regression.py` — software regression report for the fixed fictional fixture matrix.
 - `web/fire-docs-qa.html` — local regression result viewer and JSON export.
 - `gen1/fire_documentation_lab.py` — execution of eight fixed fictional paperwork cases.
@@ -124,3 +127,10 @@ python -m gen1.fire_lab_regression
 Open http://127.0.0.1:8765/fire-docs-qa after starting the local server.
 Run all eight fixture checks, compare expected and actual output, and download
 the current QA report. See [docs/FIRE_LAB_REGRESSION.md](docs/FIRE_LAB_REGRESSION.md).
+
+
+## Demonstration release
+
+See [docs/DEMO_RELEASE.md](docs/DEMO_RELEASE.md) for the unified workspace and
+acceptance checklist. The documentation library at /documentation displays
+bundled documents as read-only text. All previous local pages remain available.

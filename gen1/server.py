@@ -9,6 +9,7 @@ from gen1.diagnostics import diagnose_training_check
 from gen1.sample_validation import sample_report
 from gen1.fire_documentation_lab import evaluate_case, evaluate_all
 from gen1.fire_lab_regression import run_regression
+from gen1.document_library import document_catalog, read_document
 
 PORT = 8765
 MAX_BODY = 8192
@@ -31,6 +32,24 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.valid_host():
             self.send_content(403, {"error": "Local demo host required"})
+        elif self.path == "/dashboard":
+            self.send_content(200, (ROOT / "web/dashboard.html").read_bytes(),
+                              "text/html; charset=utf-8")
+        elif self.path == "/documentation":
+            self.send_content(200, (ROOT / "web/documentation.html").read_bytes(),
+                              "text/html; charset=utf-8")
+        elif self.path == "/api/documents":
+            self.send_content(200, document_catalog())
+        elif urlsplit(self.path).path == "/api/document":
+            try:
+                query = parse_qs(urlsplit(self.path).query, strict_parsing=True)
+                if set(query) != {"id"} or len(query["id"]) != 1:
+                    raise ValueError("Invalid document selection")
+                self.send_content(200, read_document(query["id"][0]))
+            except ValueError:
+                self.send_content(400, {"error": "Invalid document selection"})
+            except OSError:
+                self.send_content(404, {"error": "Bundled document unavailable"})
         elif self.path == "/":
             self.send_content(200, (ROOT / "web/index.html").read_bytes(), "text/html; charset=utf-8")
         elif self.path == "/startup":
@@ -118,7 +137,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     with HTTPServer(("127.0.0.1", PORT), Handler) as server:
-        print(f"GEN1 Role Lab — http://127.0.0.1:{PORT} (synthetic-only)")
+        print(f"GEN1 Role Lab — http://127.0.0.1:{PORT}/dashboard (synthetic-only)")
         server.serve_forever()
 
 if __name__ == "__main__":

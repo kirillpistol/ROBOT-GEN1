@@ -24,7 +24,7 @@ class FireLabRegressionTest(unittest.TestCase):
         report = run_regression()
         self.assertEqual(report["summary"], {"total": 8, "passed": 8, "failed": 0})
         self.assertEqual(report["mode"], "synthetic_local_only")
-        self.assertEqual(report["application_version"], "0.0.9")
+        self.assertEqual(report["application_version"], "0.1.0")
         self.assertTrue(report["generated_at_utc"].endswith("+00:00"))
         for row in report["results"]:
             self.assertEqual(row["expected"], row["actual"])

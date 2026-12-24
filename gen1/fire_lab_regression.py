@@ -3,6 +3,7 @@ import argparse
 import json
 from datetime import datetime, timezone
 
+from gen1 import __version__
 from gen1.fire_documentation_lab import evaluate_case
 
 # Independent expected values from FS-007, revision 0.2.
@@ -72,7 +73,7 @@ def run_regression() -> dict:
     passed = sum(row["passed"] for row in results)
     return {
         "schema_version": 1,
-        "application_version": "0.0.9",
+        "application_version": __version__,
         "matrix_revision": "0.2",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
         "mode": "synthetic_local_only",

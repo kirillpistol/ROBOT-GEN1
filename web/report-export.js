@@ -11,7 +11,7 @@ function downloadTrainingReport(kind, selection, report) {
   const timestamp = new Date().toISOString();
   const documentData = {
     schema_version: 1,
-    application_version: "0.0.9",
+    application_version: "0.1.0",
     kind,
     created_at_utc: timestamp,
     selection,
