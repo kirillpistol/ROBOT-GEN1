@@ -1,6 +1,6 @@
 # FS-004 — Documentation change control
 
-Revision 0.1 | Draft for human review
+Revision 0.2 | Draft for human review
 
 ## Proposed change record
 
@@ -32,3 +32,4 @@ equipment interfaces. No automated approval follows from a document edit.
 | Revision | Summary | Status |
 | --- | --- | --- |
 | 0.1 | Initial documentation package and blank review templates | Draft |
+| 0.2 | Added draft information behavior rules, fictional cards and planned review matrix | Draft |

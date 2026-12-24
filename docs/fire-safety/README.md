@@ -1,7 +1,7 @@
 # Fire Safety Documentation Project
 
 **Document ID:** FS-000  
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Status:** Draft for human review
 
 This independent documentation package supports a fictional civilian fire-safety
@@ -16,6 +16,9 @@ response plan, operating manual, or approved regulatory document.
 | FS-002 | [Document review procedure](DOCUMENT_REVIEW.md) | Define how a person reviews training paperwork and records gaps. |
 | FS-003 | [Training forms](TRAINING_FORMS.md) | Blank review, discrepancy and acceptance records. |
 | FS-004 | [Change control](CHANGE_CONTROL.md) | Review proposed edits before publishing a new document revision. |
+| FS-005 | [Information behavior rulebook](BEHAVIOR_RULES.md) | Three-level design and rules for fictional data validation. |
+| FS-006 | [Fictional situation cards](SITUATION_CARDS.md) | Eight worked examples of expected information behavior. |
+| FS-007 | [Situation review matrix](SCENARIO_REVIEW_MATRIX.md) | Proposed document-level test cases. |
 
 ## Development boundary
 

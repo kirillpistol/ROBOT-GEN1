@@ -1,16 +1,19 @@
 # FS-001 — Document register
 
-Revision 0.1 | Draft for human review
+Revision 0.2 | Draft for human review
 
 ## Controlled document list
 
 | Document ID | Name | Revision | Status | Reviewer |
 | --- | --- | --- | --- | --- |
-| FS-000 | Project description | 0.1 | Draft | Unassigned |
-| FS-001 | Document register | 0.1 | Draft | Unassigned |
+| FS-000 | Project description | 0.2 | Draft | Unassigned |
+| FS-001 | Document register | 0.2 | Draft | Unassigned |
 | FS-002 | Document review procedure | 0.1 | Draft | Unassigned |
 | FS-003 | Training forms | 0.1 | Draft | Unassigned |
-| FS-004 | Change control | 0.1 | Draft | Unassigned |
+| FS-004 | Change control | 0.2 | Draft | Unassigned |
+| FS-005 | Information behavior rulebook | 0.1 | Draft | Unassigned |
+| FS-006 | Fictional situation cards | 0.1 | Draft | Unassigned |
+| FS-007 | Situation review matrix | 0.1 | Draft | Unassigned |
 
 ## External reference register
 
