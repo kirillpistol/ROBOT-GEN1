@@ -6,6 +6,7 @@ from urllib.parse import urlsplit, parse_qs
 from gen1.rolelab import DEFAULT_ROLE, ITEMS, Role, RoleError, evaluate
 from gen1.startup import SUPPORTED_ROLES, load_profile
 from gen1.diagnostics import diagnose_training_check
+from gen1.sample_validation import sample_report
 
 PORT = 8765
 MAX_BODY = 8192
@@ -32,6 +33,17 @@ class Handler(BaseHTTPRequestHandler):
             self.send_content(200, (ROOT / "web/index.html").read_bytes(), "text/html; charset=utf-8")
         elif self.path == "/startup":
             self.send_content(200, (ROOT / "web/startup.html").read_bytes(), "text/html; charset=utf-8")
+        elif self.path == "/samples":
+            self.send_content(200, (ROOT / "web/samples.html").read_bytes(),
+                              "text/html; charset=utf-8")
+        elif urlsplit(self.path).path == "/api/sample-demo":
+            try:
+                query = parse_qs(urlsplit(self.path).query, strict_parsing=True)
+                if set(query) != {"case"} or len(query["case"]) != 1:
+                    raise ValueError("Invalid sample query")
+                self.send_content(200, sample_report(query["case"][0]))
+            except ValueError:
+                self.send_content(400, {"error": "Invalid demonstration case"})
         elif self.path == "/api/training-profiles":
             try:
                 profiles = [load_profile(role_id) for role_id in sorted(SUPPORTED_ROLES)]

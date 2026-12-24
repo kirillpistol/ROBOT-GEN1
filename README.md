@@ -2,7 +2,7 @@
 
 Independent robotics software research project targeting the publicly documented Green research platform from Sber Robotics Center.
 
-The current v0.0.4 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
+The current v0.0.5 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
 
 ROBOT-GEN1 is independently developed. It is not commissioned, affiliated with, or endorsed by Sber; compatibility with the physical Green robot has not been established.
 
@@ -38,11 +38,13 @@ python -m unittest discover -s tests -v
 
 ## Source layout
 
+- `gen1/sample_validation.py` — validation of fixed fictional laboratory records.
 - `gen1/diagnostics.py` — current virtual check diagnostics and event reports.
 - `gen1/startup.py` — local, read-only virtual inventory checks.
 - `profiles/` — versioned training role documents.
 - `gen1/rolelab.py` — fixed synthetic data operations and role validation.
 - `gen1/server.py` — loopback-only demonstration HTTP server.
+- `web/samples.html` — local fictional sample viewer.
 - `web/startup.html` — view and evaluate fixed training profiles.
 - `web/index.html` — role editor, test controls and session log.
 - `tests/` — automated checks.
@@ -67,3 +69,7 @@ See [NOTICE.md](NOTICE.md). A commercial licensing model is under consideration;
 ## Training diagnostics
 
 The startup page displays the status and UTC event sequence of the current virtual checklist review. See [docs/DIAGNOSTICS.md](docs/DIAGNOSTICS.md).
+
+## Virtual sample diagnostics
+
+Open http://127.0.0.1:8765/samples for the fictional record viewer. See [docs/SAMPLE_VALIDATION.md](docs/SAMPLE_VALIDATION.md).
