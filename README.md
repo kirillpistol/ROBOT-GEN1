@@ -1,6 +1,10 @@
 # ROBOT-GEN1
 
-Local, simulation-only role validation and startup checklist prototype (v0.0.3).
+Independent robotics software research project targeting the publicly documented Green research platform from Sber Robotics Center.
+
+The current v0.0.3 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
+
+ROBOT-GEN1 is independently developed. It is not commissioned, affiliated with, or endorsed by Sber; compatibility with the physical Green robot has not been established.
 
 ## Requirements
 

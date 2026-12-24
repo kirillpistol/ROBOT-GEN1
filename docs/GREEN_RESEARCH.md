@@ -1,5 +1,13 @@
 # Green research reference
 
+## Research objective
+
+ROBOT-GEN1 is independently developing a civilian software demonstration with
+Sber Robotics Center's publicly documented Green platform as its initial
+research reference. Any future evaluation or collaboration with Sber is subject
+to the manufacturer's approval. This project is not an official Sber product
+and does not claim sponsorship, endorsement or hardware compatibility.
+
 ## Scope
 
 ROBOT-GEN1 currently provides a local application for reviewing training-role
