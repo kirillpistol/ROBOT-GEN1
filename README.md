@@ -50,3 +50,7 @@ not executable instructions. The project does not connect to physical equipment,
 services, or AI models. The review checkbox is a local demonstration, not authentication.
 The web server is not intended for public deployment. The session log resets on refresh.
 GreenVLA and GreenSim have not been integrated.
+
+## Green research reference
+
+See [docs/GREEN_RESEARCH.md](docs/GREEN_RESEARCH.md) for public source references and compatibility status.
