@@ -8,6 +8,8 @@ DOCUMENTS = (
     ("architecture", "Role Lab architecture", "Getting started", "ARCHITECTURE.md"),
     ("robot-status", "Robot Status interface", "Getting started", "ROBOT_STATUS.md"),
     ("greenvla-reference", "GreenVLA public research reference", "Getting started", "GREENVLA_COMPATIBILITY.md"),
+    ("upstream-materials", "Green research materials", "Getting started", "UPSTREAM_MATERIALS.md"),
+    ("container-qa", "Local software QA container", "Diagnostics and QA", "CONTAINER_QA.md"),
     ("startup", "Startup checklist", "Getting started", "STARTUP.md"),
     ("diagnostics", "Training diagnostics", "Diagnostics and QA", "DIAGNOSTICS.md"),
     ("sample-validation", "Virtual sample validation", "Diagnostics and QA", "SAMPLE_VALIDATION.md"),

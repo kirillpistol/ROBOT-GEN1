@@ -47,3 +47,5 @@ telemetry service or equipment control interface was added.
 For the approved internal process, see [license register](engineering/compliance/LICENSE_REGISTER.md),
 [research register](engineering/RESEARCH_AND_BENCHMARKS.md), and
 [release requirements](engineering/compliance/RELEASE_REQUIREMENTS.md).
+
+See also the [Green research materials register](UPSTREAM_MATERIALS.md) for the later GreenSim and collection review.

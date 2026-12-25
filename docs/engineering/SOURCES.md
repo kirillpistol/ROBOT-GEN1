@@ -23,3 +23,7 @@
 ## R1 — повторная сверка 2026-12-25
 
 Проверены README.md и LICENSE в публичном commit `2a2439cc1fb8c5e7bb03b0e61aa91f1b32152d00`. Идентификаторы файлов и границы обзора: [GreenVLA public research reference](../GREENVLA_COMPATIBILITY.md).
+
+## R2 / R12 — review 2026-12-25
+
+GreenSim repository LICENSE and [R12 — GreenVLA collection](https://huggingface.co/collections/SberRoboticsCenter/greenvla) public metadata: [source snapshot and limits](../UPSTREAM_MATERIALS.md).
