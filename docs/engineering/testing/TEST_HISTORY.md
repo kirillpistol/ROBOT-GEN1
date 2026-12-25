@@ -94,3 +94,25 @@ The status interface was checked using HTTP and simulated DOM tests. Real-browse
 | Fixed regression | `2bd9328d38054936fd281dacd694a04fb0acb24c02d2071e6752de9f2c82bca0` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
 Software checks PASS for the stated GEN1 scope; independent review and other GRESS gates remain separate.
+
+## QA-014 — Green research materials and local QA container 0.1.4
+
+- Candidate commit: `6788b6d5acabb09e2ebd67fd462f15e165a07f72`.
+- Verified local inputs against GitHub: 89/89 source, test, profile, web, documentation and container files.
+- Environment: Linux x86_64, Python 3.12.16, Node.js v24.24.0.
+- Scope: local software tests, read-only reference registry, and version compatibility.
+- Docker build and execution: NOT RUN (Docker engine unavailable). No GreenSim, model, data, or hardware tests.
+
+| Suite | Start UTC | Duration (s) | Exit | Result |
+|---|---|---:|---:|---|
+| Python suite | 2026-12-25T16:34:47.255+00:00 | 0.37 | 0 | 102/102 PASS |
+| JavaScript suite | 2026-12-25T16:34:47.625+00:00 | 0.402 | 0 | 26/26 PASS |
+| Fixed regression | 2026-12-25T16:34:48.027+00:00 | 0.028 | 0 | 8/8 cases PASS; 32/32 checks PASS |
+
+| Suite | Captured stdout SHA-256 | Captured stderr SHA-256 |
+|---|---|---|
+| Python suite | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | `c554c829cfb7544d72c56a89db3f7a47c25e0cd737f8c22d7498e60267d3b544` |
+| JavaScript suite | `c20a4d529865b89b90e4c8161e303221196f2420d8defa28089f5bb4fbfc5fce` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| Fixed regression | `e47eade3a6d64de6251fc5751e3039413d592001e18482773e98c42a15a1fb20` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+Software checks PASS for the stated scope; container execution and other GRESS gates remain unverified.
