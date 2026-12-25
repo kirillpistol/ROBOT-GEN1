@@ -1,4 +1,4 @@
-# ROBOT-GEN1 demonstration release 0.1.1
+# ROBOT-GEN1 demonstration release 0.1.2
 
 ## Start the local workspace
 
@@ -17,6 +17,7 @@ Open http://127.0.0.1:8765/dashboard in the browser.
 | Screen | Path | Purpose |
 | --- | --- | --- |
 | Dashboard | /dashboard | Single entry point to existing local screens |
+| Robot Status | /robot-status | View fixed component and status samples |
 | Role Lab | / | Fixed fictional role validation |
 | Startup profiles | /startup | Fictional documentation and inventory review |
 | Sample diagnostics | /samples | Validate fixed fictional records |
@@ -28,7 +29,7 @@ Open http://127.0.0.1:8765/dashboard in the browser.
 The original Role Lab path remains unchanged. The documentation viewer uses a
 fixed catalog of bundled files and presents their Markdown as text. It neither
 edits nor interprets documents as executable instructions. The library includes
-43 bundled documents, including the 26 GRESS engineering and QA documents.
+44 bundled documents, including the 26 GRESS engineering and QA documents.
 Use the title/section search or open GRESS directly from the workspace.
 
 ## Demonstration acceptance checklist

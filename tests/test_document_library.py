@@ -7,7 +7,7 @@ from gen1.document_library import document_catalog, read_document
 class DocumentLibraryTest(unittest.TestCase):
     def test_catalog_has_unique_ids(self):
         catalog = document_catalog()
-        self.assertEqual(len(catalog), 43)
+        self.assertEqual(len(catalog), 44)
         self.assertEqual(len({entry["id"] for entry in catalog}), len(catalog))
         self.assertTrue(all(set(e) == {"id", "title", "group"} for e in catalog))
 
