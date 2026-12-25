@@ -9,7 +9,8 @@
 | ROBOT-GEN1 | NOTICE.md | Собственный проект | Interim notice; решение владельца |
 | Python | README: 3.11+ | Среда исполнения | Уточнить конкретную версию и условия распространения |
 | GreenVLA | [R1] | Документационная ссылка | LICENSE репозитория: MIT, проверено на commit `2a2439cc1fb8c5e7bb03b0e61aa91f1b32152d00`; права на веса, данные и активы требуют отдельного review |
-| GreenSim | [R2] | Нет | Проверить права на код, USD, активы и датасеты |
+| GreenSim | [R2] | Documentation reference | Repository LICENSE: MIT at commit `2b56daef02d71b7a97ad14fab6e1df1210a2be43`; external assets and data rights unverified |
+| GreenVLA collection | [R12] | Documentation reference | Model and data artifact rights unverified; no artifacts imported |
 | Spot SDK | [R3] | Нет | Проверить условия производителя |
 | ROS 2 / Nav2 | [R4], [R5] | Нет | Проверить пакеты и notices |
 | Isaac Lab / Gazebo | [R6], [R7] | Нет | Проверить условия каждого компонента и активов |

@@ -7,7 +7,7 @@ from gen1.document_library import document_catalog, read_document
 class DocumentLibraryTest(unittest.TestCase):
     def test_catalog_has_unique_ids(self):
         catalog = document_catalog()
-        self.assertEqual(len(catalog), 45)
+        self.assertEqual(len(catalog), 47)
         self.assertEqual(len({entry["id"] for entry in catalog}), len(catalog))
         self.assertTrue(all(set(e) == {"id", "title", "group"} for e in catalog))
 
@@ -47,6 +47,14 @@ class DocumentLibraryTest(unittest.TestCase):
         self.assertIn("2a2439cc1fb8c5e7bb03b0e61aa91f1b32152d00", result["text"])
         self.assertIn("No model runtime", result["text"])
         self.assertEqual(result["format"], "markdown_text")
+
+    def test_upstream_and_container_records(self):
+        upstream = read_document("upstream-materials")["text"]
+        container = read_document("container-qa")["text"]
+        self.assertIn("2b56daef02d71b7a97ad14fab6e1df1210a2be43", upstream)
+        self.assertIn("not itself a training dataset", upstream)
+        self.assertIn("does not launch GreenSim", container)
+        self.assertIn("Container execution is not yet verified", container)
 
     def test_release_matches_application_version(self):
         self.assertIn(f"release {__version__}", read_document("demo-release")["text"])

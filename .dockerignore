@@ -1,0 +1,26 @@
+# Allow only the local software QA inputs.
+**
+!Dockerfile.qa
+!gen1/
+!gen1/*.py
+!profiles/
+!profiles/*.json
+!web/
+!web/*.html
+!web/*.js
+!docs/
+!docs/*.md
+!docs/fire-safety/
+!docs/fire-safety/*.md
+!docs/engineering/
+!docs/engineering/*.md
+!docs/engineering/security/
+!docs/engineering/security/*.md
+!docs/engineering/safety/
+!docs/engineering/safety/*.md
+!docs/engineering/testing/
+!docs/engineering/testing/*.md
+!docs/engineering/compliance/
+!docs/engineering/compliance/*.md
+!tests/
+!tests/*.py

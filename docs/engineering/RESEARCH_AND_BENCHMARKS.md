@@ -18,3 +18,5 @@
 Сравниваем качество исследований, а не заявляем рейтинг производителей. Для любого бенчмарка должны совпадать задача, среда, версия, набор данных, метрика, объём повторов и критерий успеха. Для GEN1 первой метрикой является корректность фиксированных программных результатов; показатели физической манипуляции не применимы.
 
 Сверка R1: [карта совместимости GreenVLA](../GREENVLA_COMPATIBILITY.md). Проверены публичные README и LICENSE; исходники и модели не запускались.
+
+Additional GreenSim and collection reference: [materials register](../UPSTREAM_MATERIALS.md). The [QA container](../CONTAINER_QA.md) covers GEN1 local software checks only.
