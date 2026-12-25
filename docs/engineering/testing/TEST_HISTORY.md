@@ -50,3 +50,25 @@ Commands: `python -m unittest discover -s tests -v`, `node --test tests/*.test.j
 | Fixed regression | `c89e08174fd988e4b3e0ef255dbbb4e00b878050930c83677a9baf6ae2939720` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
 This record summarizes the candidate run. No third-party scans, physical equipment, real-browser visual review or regulatory conformity assessment were part of the run.
+
+## QA-012 — Robot Status interface 0.1.2
+
+- Candidate commit: `9b161541530db0b837a124b38061a434083ae155`.
+- Verified local inputs against GitHub: 83/83 source, test, profile, web and documentation files.
+- Environment: Linux x86_64, Python 3.12.16, Node.js v24.24.0.
+- Scope: existing software tests, local fixed-sample status rendering, component selection, missing-value handling and history compatibility.
+- Software checks PASS; independent review and other GRESS gates remain separate.
+
+| Suite | Start UTC | Duration (s) | Exit | Result |
+|---|---|---:|---:|---|
+| Python suite | 2026-12-25T16:21:09.859+00:00 | 0.963 | 0 | 100/100 PASS |
+| JavaScript suite | 2026-12-25T16:21:10.822+00:00 | 0.47 | 0 | 26/26 PASS |
+| Fixed regression | 2026-12-25T16:21:11.293+00:00 | 0.032 | 0 | 8/8 cases, 32/32 checks PASS |
+
+| Suite | Captured stdout SHA-256 | Captured stderr SHA-256 |
+|---|---|---|
+| Python suite | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | `d3cd9f49a641ac6b9283f8d215629a29c502d2ddc9169ff202865ca408bdfadc` |
+| JavaScript suite | `469c83f545fe5f7f93c5e48b5cbc0c1e66cf9dca58c6e3252739cb95a890f65b` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| Fixed regression | `aeaa9a61cd292838bc9261eebe8f2f72fd7e5f542e065b2bec7b53224db6312b` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+The status interface was checked using HTTP and simulated DOM tests. Real-browser visual review, hardware, live telemetry and field performance were outside the run.
