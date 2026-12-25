@@ -1,4 +1,4 @@
-# ROBOT-GEN1 demonstration release 0.1.0
+# ROBOT-GEN1 demonstration release 0.1.1
 
 ## Start the local workspace
 
@@ -23,11 +23,13 @@ Open http://127.0.0.1:8765/dashboard in the browser.
 | Fire documentation lab | /fire-docs | Examine eight built-in paperwork examples |
 | Regression tests | /fire-docs-qa | Verify expected outputs, download QA results |
 | Training history | /history | Local browser history of startup/sample summaries |
-| Documentation library | /documentation | Read bundled Markdown guides and drafts |
+| Documentation library | /documentation | Read bundled guides, GRESS and training drafts |
 
 The original Role Lab path remains unchanged. The documentation viewer uses a
 fixed catalog of bundled files and presents their Markdown as text. It neither
-edits nor interprets documents as executable instructions.
+edits nor interprets documents as executable instructions. The library includes
+43 bundled documents, including the 26 GRESS engineering and QA documents.
+Use the title/section search or open GRESS directly from the workspace.
 
 ## Demonstration acceptance checklist
 

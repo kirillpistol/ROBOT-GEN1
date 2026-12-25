@@ -114,7 +114,7 @@ class ReportExportTest(unittest.TestCase):
     def test_document_library_catalog(self):
         with self.get("/api/documents") as response:
             catalog = json.load(response)
-        self.assertEqual(len(catalog), 17)
+        self.assertEqual(len(catalog), 43)
         self.assertIn("fs-005", [entry["id"] for entry in catalog])
 
     def test_document_library_preview(self):
@@ -122,6 +122,12 @@ class ReportExportTest(unittest.TestCase):
             report = json.load(response)
         self.assertEqual(report["format"], "markdown_text")
         self.assertIn("Draft for human review", report["text"])
+
+    def test_gress_document_is_read_only_text(self):
+        with self.get("/api/document?id=gress-approval") as response:
+            document = json.load(response)
+        self.assertEqual(document["format"], "markdown_text")
+        self.assertIn("APPROVED", document["text"])
 
     def test_document_library_rejects_unknown_selection(self):
         for query in ("", "id=unknown", "id=fs-005&id=fs-006", "id=fs-005&extra=value"):

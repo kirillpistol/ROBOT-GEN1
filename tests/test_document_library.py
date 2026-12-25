@@ -7,7 +7,7 @@ from gen1.document_library import document_catalog, read_document
 class DocumentLibraryTest(unittest.TestCase):
     def test_catalog_has_unique_ids(self):
         catalog = document_catalog()
-        self.assertEqual(len(catalog), 17)
+        self.assertEqual(len(catalog), 43)
         self.assertEqual(len({entry["id"] for entry in catalog}), len(catalog))
         self.assertTrue(all(set(e) == {"id", "title", "group"} for e in catalog))
 
@@ -25,6 +25,22 @@ class DocumentLibraryTest(unittest.TestCase):
             with self.subTest(document=i):
                 result = read_document(f"fs-{i:03d}")
                 self.assertIn("Draft for human review", result["text"])
+
+    def test_all_gress_documents_are_in_catalog(self):
+        from gen1.document_library import DOCS_ROOT, DOCUMENTS
+        expected = {str(path.relative_to(DOCS_ROOT)).replace(chr(92), "/")
+                    for path in (DOCS_ROOT / "engineering").rglob("*.md")}
+        registered = {filename for key, _, _, filename in DOCUMENTS
+                      if key.startswith("gress-")}
+        self.assertEqual(len(expected), 26)
+        self.assertEqual(expected, registered)
+
+    def test_gress_approval_and_evidence_are_distinct(self):
+        approval = read_document("gress-approval")["text"]
+        evidence = read_document("gress-qa-baseline")["text"]
+        self.assertIn("APPROVED", approval)
+        self.assertIn("96/96 PASS", evidence)
+        self.assertIn("20/20 PASS", evidence)
 
     def test_release_matches_application_version(self):
         self.assertIn(f"release {__version__}", read_document("demo-release")["text"])
