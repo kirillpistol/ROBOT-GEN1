@@ -22,7 +22,8 @@
     .tile:focus-visible{outline:2px solid #7be4b7;outline-offset:3px}
     .tile p{color:#aabdc8;flex:1}
     .go{color:#7be4b7;font-weight:650;margin-top:18px}
-    .docs{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#192632;border:1px solid #334656;border-radius:12px;padding:20px}
+    .docs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#192632;border:1px solid #334656;border-radius:12px;padding:20px}
+    .docs div{flex:1;min-width:220px}
     .docs a{color:#10271c;background:#7be4b7;border-radius:7px;padding:11px 14px;text-decoration:none;font-weight:700;white-space:nowrap}
     @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:540px){.grid{grid-template-columns:1fr}.tile{min-height:0}.docs{align-items:flex-start;flex-direction:column}}
@@ -31,7 +32,7 @@
 <body>
 <main>
   <header>
-    <div class="top"><strong>ROBOT-GEN1</strong><span class="release">v0.1.0 · LOCAL DEMO</span></div>
+    <div class="top"><strong>ROBOT-GEN1</strong><span class="release">v0.1.1 · LOCAL DEMO</span></div>
     <h1>Demonstration workspace</h1>
     <p class="scope">Review training profiles, validate fictional records and inspect software QA results. This workspace does not connect to physical equipment.</p>
   </header>
@@ -49,9 +50,10 @@
   <section class="docs" aria-labelledby="documents">
     <div>
       <h2 id="documents">Documentation library</h2>
-      <p class="muted">Release notes, validation guides and draft fire-safety paperwork. Read-only and kept separate from runtime behavior.</p>
+      <p class="muted">Approved GRESS v1.0, QA records, validation guides and training paperwork.</p>
     </div>
     <a href="/documentation">Browse documents</a>
+    <a href="/documentation#gress-overview">Open GRESS v1.0</a>
   </section>
 </main>
 </body>

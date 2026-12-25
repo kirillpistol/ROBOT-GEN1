@@ -6,13 +6,14 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-function setup() {
+function setup(hash = "") {
   const elements = new Map(), requests = [];
   let fail = false;
   function element() {
     return {
       value: "", disabled: false, textContent: "", children: [], events: {},
       append(...children) { this.children.push(...children); },
+      replaceChildren() { this.children = []; },
       addEventListener(name, callback) { this.events[name] = callback; }
     };
   }
@@ -26,9 +27,10 @@ function setup() {
   const entries = [
     {id: "demo-release", title: "Demonstration release", group: "Getting started"},
     {id: "fs-005", title: "Behavior rules", group: "Fire documentation drafts"},
+    {id: "gress-overview", title: "GRESS v1.0", group: "GRESS — Governance"},
   ];
   const ctx = vm.createContext({
-    document: doc, URLSearchParams,
+    document: doc, URLSearchParams, location: {hash},
     fetch: async url => {
       requests.push(url);
       if (url === "/api/documents") return {ok: true, json: async () => entries};
@@ -47,7 +49,7 @@ function setup() {
 test("catalog loads grouped documents and displays plain Markdown", async () => {
   const {get, ready, requests} = setup();
   await ready;
-  assert.equal(get("document").children.length, 2);
+  assert.equal(get("document").children.length, 3);
   assert.deepEqual(requests, ["/api/documents", "/api/document?id=demo-release"]);
   assert.equal(get("title").textContent, "Demonstration release");
   assert.match(get("content").textContent, /Literal <tag> content/);
@@ -67,4 +69,26 @@ test("switching documents and failed loads clear prior content", async () => {
   await get("open").events.click();
   assert.equal(get("title").textContent, "Document preview");
   assert.equal(get("status").textContent, "Document unavailable.");
+});
+
+test("search filters the local catalog without requesting other documents", async () => {
+  const {get, ready, requests} = setup();
+  await ready;
+  get("search").value = "gress";
+  get("search").events.input();
+  assert.equal(get("document").children.length, 1);
+  assert.equal(get("document").value, "gress-overview");
+  assert.equal(requests.length, 2);
+  get("search").value = "no matching title";
+  get("search").events.input();
+  assert.equal(get("document").disabled, true);
+  assert.equal(get("open").disabled, true);
+  assert.equal(get("status").textContent, "No matching documents.");
+});
+
+test("workspace GRESS link opens the catalog entry directly", async () => {
+  const {get, ready, requests} = setup("#gress-overview");
+  await ready;
+  assert.equal(requests[1], "/api/document?id=gress-overview");
+  assert.equal(get("title").textContent, "GRESS v1.0");
 });
