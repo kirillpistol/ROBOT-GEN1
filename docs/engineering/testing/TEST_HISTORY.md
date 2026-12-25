@@ -26,3 +26,27 @@ README проекта описывает существующий набор п�
 - Артефакт и SHA-256:
 - Отклонения, дефект, ответственный:
 - Подписант, дата:
+
+## QA-011 — Documentation library release 0.1.1
+
+- Candidate commit: `d714c166c2121c48f35cc76b2dde85195f6f0b24`.
+- Verified local inputs against GitHub: 80/80 source, test, profile, web and documentation files.
+- Environment: Linux x86_64, Python 3.12.16, Node.js v24.24.0.
+- Scope: existing software tests, read-only catalog/QA records, history compatibility and fixed fictional regression.
+- Release decision: software checks PASS; independent review and other GRESS gates remain separate.
+
+| Suite | Start UTC | Duration (s) | Exit | Result |
+|---|---|---:|---:|---|
+| Python suite | 2026-12-25T16:15:30.870+00:00 | 0.971 | 0 | 99/99 PASS |
+| JavaScript suite | 2026-12-25T16:15:31.841+00:00 | 0.402 | 0 | 22/22 PASS |
+| Fixed regression | 2026-12-25T16:15:32.243+00:00 | 0.033 | 0 | 8/8 cases, 32/32 checks PASS |
+
+Commands: `python -m unittest discover -s tests -v`, `node --test tests/*.test.js` (expanded test file list), `python -m gen1.fire_lab_regression`.
+
+| Suite | Captured stdout SHA-256 | Captured stderr SHA-256 |
+|---|---|---|
+| Python suite | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | `ed2a686283a6a50a2104505af49e68b035a5cf831e2d276bdb7c1bd4da5849ef` |
+| JavaScript suite | `ed747c5e879d6838ced85193f9a54f4efd08cea2c4aa2d89f4609962d1047988` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| Fixed regression | `c89e08174fd988e4b3e0ef255dbbb4e00b878050930c83677a9baf6ae2939720` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+This record summarizes the candidate run. No third-party scans, physical equipment, real-browser visual review or regulatory conformity assessment were part of the run.
