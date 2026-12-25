@@ -72,3 +72,25 @@ This record summarizes the candidate run. No third-party scans, physical equipme
 | Fixed regression | `aeaa9a61cd292838bc9261eebe8f2f72fd7e5f542e065b2bec7b53224db6312b` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
 The status interface was checked using HTTP and simulated DOM tests. Real-browser visual review, hardware, live telemetry and field performance were outside the run.
+
+## QA-013 — GreenVLA public reference 0.1.3
+
+- Candidate commit: `4a16442cdacd857dc11e32f6e518ff7469aa2bc0`.
+- Verified local inputs against GitHub: 84/84 source, test, profile, web and documentation files.
+- Environment: Linux x86_64, Python 3.12.16, Node.js v24.24.0.
+- Scope: existing GEN1 software tests, read-only public source and license record, and history compatibility.
+- No upstream code or models were executed; no compatibility or equipment tests were performed.
+
+| Suite | Start UTC | Duration (s) | Exit | Result |
+|---|---|---:|---:|---|
+| Python suite | 2026-12-25T16:29:44.145+00:00 | 0.889 | 0 | 101/101 PASS |
+| JavaScript suite | 2026-12-25T16:29:45.034+00:00 | 0.416 | 0 | 26/26 PASS |
+| Fixed regression | 2026-12-25T16:29:45.450+00:00 | 0.034 | 0 | 8/8 cases, 32/32 checks PASS |
+
+| Suite | Captured stdout SHA-256 | Captured stderr SHA-256 |
+|---|---|---|
+| Python suite | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | `5a87bc7f3a92cd08021fbc28e31ddf0969efd2034f7c0b3bd86a803999ac2df3` |
+| JavaScript suite | `4f9827e2393179d6cc2f929c8b6b378ab1a7eb6fb005881247f36fe7900743e5` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| Fixed regression | `2bd9328d38054936fd281dacd694a04fb0acb24c02d2071e6752de9f2c82bca0` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+Software checks PASS for the stated GEN1 scope; independent review and other GRESS gates remain separate.
