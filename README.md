@@ -2,7 +2,7 @@
 
 Independent robotics software research project targeting the publicly documented Green research platform from Sber Robotics Center.
 
-The current v0.1.2 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
+The current v0.1.3 release is a local, simulation-only prototype for role documentation review and startup checklist validation. Its development objective is to prepare a civilian research demonstration for potential evaluation using the published Green research materials.
 
 ROBOT-GEN1 is independently developed. It is not commissioned, affiliated with, or endorsed by Sber; compatibility with the physical Green robot has not been established.
 
@@ -70,7 +70,7 @@ GreenVLA and GreenSim have not been integrated.
 
 ## Green research reference
 
-See [docs/GREEN_RESEARCH.md](docs/GREEN_RESEARCH.md) for public source references and compatibility status.
+See [docs/GREEN_RESEARCH.md](docs/GREEN_RESEARCH.md) for public source references and [GreenVLA compatibility](docs/GREENVLA_COMPATIBILITY.md) for the documented public README/LICENSE review. No upstream runtime or equipment integration has been added.
 
 ## Licensing status
 
@@ -141,7 +141,7 @@ bundled documents as read-only text. All previous local pages remain available.
 and security standard for GEN1. See the [approval record](docs/engineering/APPROVAL.md)
 and [QA baseline](docs/engineering/testing/QA_BASELINE_001.md) for the applicable
 scope and recorded software test results. The local documentation library now
-includes the complete GRESS catalog (26 engineering documents, 44 documents total),
+includes the complete GRESS catalog (26 engineering documents, 45 documents total),
 with search and direct access from the workspace. Documentation remains read-only.
 
 ## Robot Status interface

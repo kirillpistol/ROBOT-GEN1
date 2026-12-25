@@ -114,7 +114,7 @@ class ReportExportTest(unittest.TestCase):
     def test_document_library_catalog(self):
         with self.get("/api/documents") as response:
             catalog = json.load(response)
-        self.assertEqual(len(catalog), 44)
+        self.assertEqual(len(catalog), 45)
         self.assertIn("fs-005", [entry["id"] for entry in catalog])
 
     def test_document_library_preview(self):

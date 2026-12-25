@@ -7,7 +7,7 @@ from gen1.document_library import document_catalog, read_document
 class DocumentLibraryTest(unittest.TestCase):
     def test_catalog_has_unique_ids(self):
         catalog = document_catalog()
-        self.assertEqual(len(catalog), 44)
+        self.assertEqual(len(catalog), 45)
         self.assertEqual(len({entry["id"] for entry in catalog}), len(catalog))
         self.assertTrue(all(set(e) == {"id", "title", "group"} for e in catalog))
 
@@ -41,6 +41,12 @@ class DocumentLibraryTest(unittest.TestCase):
         self.assertIn("APPROVED", approval)
         self.assertIn("96/96 PASS", evidence)
         self.assertIn("20/20 PASS", evidence)
+
+    def test_greenvla_reference_is_documentation_only(self):
+        result = read_document("greenvla-reference")
+        self.assertIn("2a2439cc1fb8c5e7bb03b0e61aa91f1b32152d00", result["text"])
+        self.assertIn("No model runtime", result["text"])
+        self.assertEqual(result["format"], "markdown_text")
 
     def test_release_matches_application_version(self):
         self.assertIn(f"release {__version__}", read_document("demo-release")["text"])
