@@ -7,6 +7,7 @@ DOCUMENTS = (
     ("demo-release", "Demonstration release", "Getting started", "DEMO_RELEASE.md"),
     ("architecture", "Role Lab architecture", "Getting started", "ARCHITECTURE.md"),
     ("robot-status", "Robot Status interface", "Getting started", "ROBOT_STATUS.md"),
+    ("greenvla-reference", "GreenVLA public research reference", "Getting started", "GREENVLA_COMPATIBILITY.md"),
     ("startup", "Startup checklist", "Getting started", "STARTUP.md"),
     ("diagnostics", "Training diagnostics", "Diagnostics and QA", "DIAGNOSTICS.md"),
     ("sample-validation", "Virtual sample validation", "Diagnostics and QA", "SAMPLE_VALIDATION.md"),

@@ -19,3 +19,7 @@
 | R11 | [ISO/IEC 42001:2023](https://www.iso.org/standard/42001) | Управление ИИ |
 
 Внутренние источники: [GitHub main](https://github.com/kirillpistol/ROBOT-GEN1/tree/main), документы и дерево в REPOSITORY_BASELINE. Внешние ссылки динамические: перед интеграцией зафиксировать официальный релиз, SHA, дату доступа и лицензии. Упоминание производителей не означает сотрудничество или одобрение.
+
+## R1 — повторная сверка 2026-12-25
+
+Проверены README.md и LICENSE в публичном commit `2a2439cc1fb8c5e7bb03b0e61aa91f1b32152d00`. Идентификаторы файлов и границы обзора: [GreenVLA public research reference](../GREENVLA_COMPATIBILITY.md).
