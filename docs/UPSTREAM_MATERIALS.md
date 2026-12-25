@@ -32,3 +32,18 @@ represented as GEN1 results.
 
 The local [QA container](CONTAINER_QA.md) is independent of GreenSim and does not
 contain simulation, model training, equipment interfaces or upstream assets.
+
+## Technical publication review
+
+Reviewed on 2026-12-25:
+
+- [Green-VLA research paper, arXiv:2602.00919v2](https://arxiv.org/abs/2602.00919v2), revised 2026-03-07. The authors describe staged training, a shared representation across different robot types, and approximately 3,000 hours of demonstrations. These are reported research properties, not GEN1 test results.
+- [GreenVLA 2.0 research page](https://greenvla.github.io/greenvla-2.0/), dated November 2026. A second-generation research architecture is described. No checkpoint identified as GreenVLA 2.0 was visible in the reviewed [public model listing](https://huggingface.co/SberRoboticsCenter/models) on the review date; this does not establish availability elsewhere.
+
+### Compatibility boundaries
+
+A simulator integration interface, a model-specific input example, and a physical robot SDK are distinct contracts. An example in one model's documentation is not proof of compatibility with another model, simulator version, or hardware revision. A new model generation must not be assumed to be a drop-in replacement for the old one.
+
+Neither the papers nor the reviewed listings establish an authorized physical robot installation interface for GEN1. Any future compatibility claim needs explicit evidence of the supported platform, version, rights, independent safety assessment, and manufacturer-authorized access.
+
+GEN1 remains a local read-only documentation and software QA workspace. No upstream network protocol, external model execution, movement-command interface, dataset ingestion, or device adapter has been implemented. Published research outcomes will remain separate from GEN1's own software test record.
