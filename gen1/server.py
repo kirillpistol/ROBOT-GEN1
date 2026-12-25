@@ -32,6 +32,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.valid_host():
             self.send_content(403, {"error": "Local demo host required"})
+        elif self.path == "/robot-status":
+            self.send_content(200, (ROOT / "web/robot-status.html").read_bytes(),
+                              "text/html; charset=utf-8")
         elif self.path == "/dashboard":
             self.send_content(200, (ROOT / "web/dashboard.html").read_bytes(),
                               "text/html; charset=utf-8")

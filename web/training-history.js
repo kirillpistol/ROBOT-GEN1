@@ -7,7 +7,7 @@ const TRAINING_HISTORY_ROLES = ["fire_safety_assistant", "inventory_assistant", 
 function validTrainingHistoryEntry(entry) {
   if (!entry || typeof entry !== "object" || Array.isArray(entry) ||
       Object.keys(entry).length !== 7 ||
-      entry.schema_version !== 1 || !["0.0.7", "0.0.8", "0.0.9", "0.1.0", "0.1.1"].includes(entry.application_version) ||
+      entry.schema_version !== 1 || !["0.0.7", "0.0.8", "0.0.9", "0.1.0", "0.1.1", "0.1.2"].includes(entry.application_version) ||
       typeof entry.recorded_at_utc !== "string" ||
       !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(entry.recorded_at_utc) ||
       !Number.isFinite(Date.parse(entry.recorded_at_utc))) {
@@ -43,7 +43,7 @@ function recordTrainingHistory(kind, selection, report, storage = localStorage) 
   // Store a small fixed summary, not the document or raw report.
   const entry = {
     schema_version: 1,
-    application_version: "0.1.1",
+    application_version: "0.1.2",
     recorded_at_utc: new Date().toISOString(),
     kind,
     role: kind === "startup" ? selection.role : null,

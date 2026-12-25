@@ -104,7 +104,7 @@ class ReportExportTest(unittest.TestCase):
     def test_dashboard_links_to_existing_pages(self):
         with self.get("/dashboard") as response:
             page = response.read()
-        for destination in ("/", "/startup", "/samples", "/fire-docs",
+        for destination in ("/robot-status", "/", "/startup", "/samples", "/fire-docs",
                             "/fire-docs-qa", "/history", "/documentation"):
             with self.subTest(destination=destination):
                 self.assertIn(f'href="{destination}"'.encode(), page)
@@ -114,7 +114,7 @@ class ReportExportTest(unittest.TestCase):
     def test_document_library_catalog(self):
         with self.get("/api/documents") as response:
             catalog = json.load(response)
-        self.assertEqual(len(catalog), 43)
+        self.assertEqual(len(catalog), 44)
         self.assertIn("fs-005", [entry["id"] for entry in catalog])
 
     def test_document_library_preview(self):
@@ -134,6 +134,13 @@ class ReportExportTest(unittest.TestCase):
             with self.subTest(query=query), self.assertRaises(HTTPError) as error:
                 self.get("/api/document?" + query)
             self.assertEqual(error.exception.code, 400)
+
+    def test_robot_status_page_has_source_label(self):
+        with self.get("/robot-status") as response:
+            page = response.read()
+        self.assertIn(b"Robot Status", page)
+        self.assertIn(b"Hardware disconnected", page)
+        self.assertIn(b"Physical condition", page)
 
     def test_existing_sample_api(self):
         with self.get("/api/sample-demo?case=invalid") as response:

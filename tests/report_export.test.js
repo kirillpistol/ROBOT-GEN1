@@ -43,7 +43,7 @@ for (const [kind, selection, status] of [
     download(kind, selection, report);
     const envelope = JSON.parse(await getBlob().text());
     assert.equal(envelope.schema_version, 1);
-    assert.equal(envelope.application_version, "0.1.1");
+    assert.equal(envelope.application_version, "0.1.2");
     assert.equal(envelope.kind, kind);
     assert.ok(envelope.created_at_utc.endsWith("Z"));
     assert.deepEqual(envelope.selection, selection);

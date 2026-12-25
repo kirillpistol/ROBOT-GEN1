@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEN1 — Robot Status</title>
+<style>
+:root{color-scheme:dark;--bg:#0b141a;--panel:#132128;--line:#253842;--text:#eaf3f5;--muted:#9bb0ba;--cyan:#83e5e0;--amber:#f1c47b;--dim:#778b96}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:26px 26px 40px}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{font-weight:750;letter-spacing:.07em;color:var(--text)}.back{color:var(--muted)}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:27px 0 22px;flex-wrap:wrap}
+h1{font-size:clamp(29px,4vw,40px);line-height:1.15;letter-spacing:-.04em;margin:0 0 6px}
+h2{font-size:17px;margin:0;font-weight:650}p{margin:0}.muted{color:var(--muted)}
+.source{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
+.scenarios{display:flex;gap:5px;background:#0d191f;border:1px solid var(--line);border-radius:11px;padding:4px;flex-wrap:wrap}
+.scenarios button{background:transparent;color:var(--muted);padding:9px 14px;border:0;border-radius:7px;white-space:nowrap}
+.scenarios button[aria-pressed=true]{background:#263e46;color:var(--cyan);font-weight:650}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 19px;min-width:0}
+.label{font-size:13px;color:var(--muted);font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.metric-value{font-size:clamp(24px,3vw,34px);font-weight:640;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:12px 0 8px;line-height:1.15;white-space:nowrap}
+.metric-unit{font-size:15px;letter-spacing:0;color:var(--muted);margin-left:4px}.caption{font-size:12px;color:var(--muted)}
+.battery{height:6px;border-radius:8px;background:#233740;margin:13px 0 7px;overflow:hidden}.battery span{display:block;width:0;height:100%;background:var(--cyan);border-radius:8px;transition:width .25s ease}
+.assembly-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+.assembly{min-height:436px;position:relative;background:radial-gradient(ellipse at 50% 50%,#20353c 0,#132128 68%);overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+.legend{display:flex;flex-wrap:wrap;gap:13px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;gap:6px;align-items:center}.legend i{display:block;width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.legend .review i{background:var(--amber)}.legend .unknown i{background:var(--dim)}
+.robot-space{position:relative;min-height:323px;display:grid;place-items:center;isolation:isolate}
+.scope-grid{position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(#263e4433 1px,transparent 1px),linear-gradient(90deg,#263e4433 1px,transparent 1px);background-size:27px 27px;mask-image:radial-gradient(ellipse,#000 20%,transparent 78%)}
+.ring{position:absolute;border:1px solid #52777c33;border-radius:50%;width:300px;height:300px;z-index:-1;pointer-events:none}
+.ring:after{content:"";position:absolute;inset:28px;border:1px dashed #52777c33;border-radius:50%}
+.robot{position:relative;width:182px;height:318px;filter:drop-shadow(0 0 14px #4cdac31a)}
+.part{position:absolute;border:1px solid #6fc1bb;background:linear-gradient(135deg,#294b50,#172f39);box-shadow:inset 0 1px 5px #b8ffed17;border-radius:9px;transition:background .18s,border .18s;padding:0}
+button.part:hover{border-color:#e9ffff;filter:brightness(1.2)}
+.part[data-state="review"]{background:linear-gradient(135deg,#755b32,#443722);border-color:var(--amber)}
+.part[data-state="unknown"]{background:linear-gradient(135deg,#34454e,#26343c);border-color:var(--dim)}
+.part[aria-pressed="true"]{outline:2px solid #e6ffff;outline-offset:3px}
+.head{top:0;left:67px;width:48px;height:51px;border-radius:15px 15px 10px 10px}.head:after{content:"";position:absolute;left:7px;right:7px;height:6px;top:17px;border-radius:4px;background:var(--cyan);opacity:.7}
+.neck{top:51px;left:83px;width:16px;height:11px;border-radius:3px}
+.chest{top:63px;left:51px;width:80px;height:83px;clip-path:polygon(10% 0,90% 0,100% 30%,87% 100%,13% 100%,0 30%);border-radius:15px}
+.chest:after{content:"";inset:18px 22px 23px;position:absolute;border:1px solid #8ccbc780;border-radius:8px}
+.waist{left:58px;top:150px;width:66px;height:27px;border-radius:8px}
+.arm-l{left:22px;top:65px;width:24px;height:83px;transform:rotate(12deg);border-radius:10px}
+.arm-r{right:22px;top:65px;width:24px;height:83px;transform:rotate(-12deg);border-radius:10px}
+.forearm-l{left:10px;top:150px;width:22px;height:58px;transform:rotate(8deg)}
+.forearm-r{right:10px;top:150px;width:22px;height:58px;transform:rotate(-8deg)}
+.leg-l{top:182px;left:55px;width:31px;height:124px;clip-path:polygon(0 0,100% 0,91% 100%,12% 100%);border-radius:10px}
+.leg-r{top:182px;right:55px;width:31px;height:124px;clip-path:polygon(0 0,100% 0,88% 100%,9% 100%);border-radius:10px}
+.foot-l{top:302px;left:48px;width:39px;height:15px;border-radius:6px}.foot-r{top:302px;right:48px;width:39px;height:15px;border-radius:6px}
+.component-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.component-list button{border:1px solid var(--line);background:#101d24;color:var(--text);border-radius:9px;display:flex;align-items:center;gap:8px;padding:10px;font-size:12px;text-align:left;min-width:0}
+.component-list button[aria-pressed=true]{border-color:var(--cyan);background:#21363e}.component-list .mark{width:8px;height:8px;background:var(--cyan);border-radius:50%;flex:none}
+.component-list button[data-state=review] .mark{background:var(--amber)}.component-list button[data-state=unknown] .mark{background:var(--dim)}
+.right{display:flex;flex-direction:column;gap:14px}.detail-name{font-size:25px;font-weight:650;letter-spacing:-.03em;margin:17px 0 5px}
+.state{display:inline-flex;align-items:center;border:1px solid #4d706f;border-radius:6px;color:var(--cyan);font-size:12px;font-weight:650;padding:4px 8px}
+.state[data-state=review]{border-color:#876a43;color:var(--amber)}.state[data-state=unknown]{border-color:#51636e;color:var(--muted)}
+.detail-note{margin-top:15px;color:var(--muted);min-height:44px}
+.divider{height:1px;background:var(--line);margin:18px 0}
+.info-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.info-row:last-child{border-bottom:0}.info-row span:first-child{color:var(--muted)}
+.info-row strong{text-align:right;font-size:13px;font-weight:600}
+.workflow{display:flex;gap:8px;margin-top:15px;align-items:center;flex-wrap:wrap}
+.step{font-size:12px;border:1px solid var(--line);border-radius:7px;padding:8px 10px;color:var(--muted)}
+.step.active{color:var(--cyan);border-color:#426862;background:#1a3034}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.assembly-grid{grid-template-columns:1fr}.source{font-size:12px}}
+@media(max-width:480px){main{padding:18px 14px}.metrics{gap:8px}.card{padding:14px}.hero{margin:20px 0}.scenarios{width:100%}.scenarios button{flex:1;padding:8px 5px;font-size:12px}.ring{width:246px;height:246px}.legend{gap:8px}.panel-head{flex-wrap:wrap}.metric-value{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <a class="brand" href="/dashboard">ROBOT-GEN1</a>
+  <a class="back" href="/dashboard">← Workspace</a>
+</header>
+<section class="hero">
+  <div><h1>Robot Status</h1><p class="source"><span class="dot"></span>Local sample · Hardware disconnected</p></div>
+  <div class="scenarios" role="group" aria-label="Select sample">
+    <button data-case="baseline" aria-pressed="true">Baseline</button>
+    <button data-case="review" aria-pressed="false">Review</button>
+    <button data-case="unavailable" aria-pressed="false">Unavailable</button>
+  </div>
+</section>
+<section class="metrics" aria-label="Sample status readings">
+  <article class="card"><div class="label">Battery charge</div><div class="metric-value" id="charge">—</div><div class="battery" aria-hidden="true"><span id="battery-fill"></span></div><div class="caption">Sample charge record</div></article>
+  <article class="card"><div class="label">Battery temperature</div><div class="metric-value" id="temperature">—</div><div class="caption">Sample thermal record</div></article>
+  <article class="card"><div class="label">Speed</div><div class="metric-value" id="speed">—</div><div class="caption">Recorded example</div></article>
+  <article class="card"><div class="label">Runtime estimate</div><div class="metric-value" id="runtime">—</div><div class="caption">Sample estimate, not live</div></article>
+</section>
+<div class="assembly-grid">
+  <section class="card assembly" aria-labelledby="assembly-title">
+    <div class="panel-head"><h2 id="assembly-title">Assembly overview</h2><div class="legend"><span><i></i>Recorded</span><span class="review"><i></i>Review</span><span class="unknown"><i></i>Unknown</span></div></div>
+    <div class="robot-space">
+      <div class="scope-grid" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div>
+      <div class="robot" role="group" aria-label="Generic component illustration">
+        <button class="part head" data-component="compute" aria-label="Compute record" aria-pressed="false"></button>
+        <div class="part neck" data-part="compute" aria-hidden="true"></div>
+        <button class="part chest" data-component="power" aria-label="Power record" aria-pressed="true"></button>
+        <div class="part waist" data-part="power" aria-hidden="true"></div>
+        <button class="part arm-l" data-component="upper" aria-label="Upper assembly record" aria-pressed="false"></button>
+        <div class="part arm-r" data-part="upper" aria-hidden="true"></div>
+        <div class="part forearm-l" data-part="upper" aria-hidden="true"></div><div class="part forearm-r" data-part="upper" aria-hidden="true"></div>
+        <button class="part leg-l" data-component="lower" aria-label="Lower assembly record" aria-pressed="false"></button>
+        <div class="part leg-r" data-part="lower" aria-hidden="true"></div>
+        <div class="part foot-l" data-part="lower" aria-hidden="true"></div><div class="part foot-r" data-part="lower" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="component-list" role="group" aria-label="Component records">
+      <button data-component="compute" aria-pressed="false"><span class="mark"></span>Compute</button>
+      <button data-component="power" aria-pressed="true"><span class="mark"></span>Power</button>
+      <button data-component="upper" aria-pressed="false"><span class="mark"></span>Upper assembly</button>
+      <button data-component="lower" aria-pressed="false"><span class="mark"></span>Lower assembly</button>
+    </div>
+  </section>
+  <div class="right">
+    <section class="card" aria-labelledby="detail-title">
+      <div class="panel-head"><h2 id="detail-title">Component record</h2><span class="caption" id="record-id">—</span></div>
+      <div class="detail-name" id="component-name">Power</div>
+      <span class="state" id="component-state" data-state="unknown">Unknown</span>
+      <p class="detail-note" id="component-note"></p>
+      <div class="divider"></div>
+      <div class="info-row"><span>Record source</span><strong>Local sample</strong></div>
+      <div class="info-row"><span>Physical condition</span><strong>Not assessed</strong></div>
+    </section>
+    <section class="card" aria-labelledby="session-title">
+      <h2 id="session-title">Session overview</h2>
+      <div class="info-row"><span>Route data</span><strong>Not connected</strong></div>
+      <div class="info-row"><span>Motion / mission execution</span><strong>Unavailable</strong></div>
+      <div class="info-row"><span>Current view</span><strong>Documentation preview</strong></div>
+      <div class="workflow" aria-label="Local preview sequence"><span class="step active">Sample selected</span><span class="step active">Records displayed</span></div>
+    </section>
+  </div>
+</div>
+</main>
+<script>
+"use strict";
+// Fixed display examples only: no device input, telemetry client, or command interface.
+const records = Object.freeze({
+  baseline: Object.freeze({charge:78,temperature:"34 °C",speed:"0.6 m/s",runtime:"2 h 15 m",
+    states:Object.freeze({compute:"recorded",power:"recorded",upper:"recorded",lower:"recorded"})}),
+  review: Object.freeze({charge:42,temperature:"39 °C",speed:"0.0 m/s",runtime:"1 h 05 m",
+    states:Object.freeze({compute:"recorded",power:"recorded",upper:"review",lower:"unknown"})}),
+  unavailable: Object.freeze({charge:null,temperature:null,speed:null,runtime:null,
+    states:Object.freeze({compute:"unknown",power:"unknown",upper:"unknown",lower:"unknown"})})
+});
+const names = Object.freeze({compute:"Compute",power:"Power",upper:"Upper assembly",lower:"Lower assembly"});
+const stateNames = Object.freeze({recorded:"Recorded",review:"Review required",unknown:"Unknown"});
+const notes = Object.freeze({
+  recorded:"The fixed example includes a component record. No physical condition has been verified.",
+  review:"The example contains an incomplete component record for document review.",
+  unknown:"The example contains no verified component record."
+});
+const $ = id => document.getElementById(id);
+const caseButtons = [...document.querySelectorAll("[data-case]")];
+const componentButtons = [...document.querySelectorAll("[data-component]")];
+const mirroredParts = [...document.querySelectorAll("[data-part]")];
+let selectedCase = "baseline";
+let selectedComponent = "power";
+function render() {
+  const sample = records[selectedCase];
+  $("charge").textContent = sample.charge === null ? "—" : sample.charge + "%";
+  $("temperature").textContent = sample.temperature ?? "—";
+  $("speed").textContent = sample.speed ?? "—";
+  $("runtime").textContent = sample.runtime ?? "—";
+  $("battery-fill").style.width = (sample.charge ?? 0) + "%";
+  for (const button of caseButtons) button.setAttribute("aria-pressed", String(button.dataset.case === selectedCase));
+  for (const button of componentButtons) {
+    button.dataset.state = sample.states[button.dataset.component];
+    button.setAttribute("aria-pressed", String(button.dataset.component === selectedComponent));
+  }
+  for (const part of mirroredParts) part.dataset.state = sample.states[part.dataset.part];
+  const state = sample.states[selectedComponent];
+  $("component-name").textContent = names[selectedComponent];
+  $("component-state").textContent = stateNames[state];
+  $("component-state").dataset.state = state;
+  $("component-note").textContent = notes[state];
+  $("record-id").textContent = selectedCase.toUpperCase() + " / " + selectedComponent.toUpperCase();
+}
+for (const button of caseButtons) button.addEventListener("click", () => {
+  if (Object.hasOwn(records, button.dataset.case)) { selectedCase = button.dataset.case; render(); }
+});
+for (const button of componentButtons) button.addEventListener("click", () => {
+  if (Object.hasOwn(names, button.dataset.component)) { selectedComponent = button.dataset.component; render(); }
+});
+render();
+</script>
+</body>
+</html>
