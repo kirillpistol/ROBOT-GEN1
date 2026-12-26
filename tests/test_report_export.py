@@ -111,6 +111,23 @@ class ReportExportTest(unittest.TestCase):
                 with self.get(destination) as response:
                     self.assertEqual(response.status, 200)
 
+    def test_static_pages_accept_shared_link_suffix(self):
+        for path in ("/", "/dashboard", "/startup", "/samples", "/robot-status",
+                     "/fire-docs", "/fire-docs-qa", "/history", "/documentation"):
+            with self.subTest(path=path):
+                with self.get(path) as plain, self.get(path + "?utm_source=chatgpt.com") as tagged:
+                    self.assertEqual(tagged.status, 200)
+                    self.assertEqual(tagged.read(), plain.read())
+
+    def test_shared_link_suffix_does_not_change_api_or_unknown_path(self):
+        for path, code in (("/unknown?utm_source=chatgpt.com", 404),
+                           ("/api/documents?utm_source=chatgpt.com", 404),
+                           ("/api/document?id=fs-005&utm_source=chatgpt.com", 400),
+                           ("/dashboard?unexpected=1", 404)):
+            with self.subTest(path=path), self.assertRaises(HTTPError) as error:
+                self.get(path)
+            self.assertEqual(error.exception.code, code)
+
     def test_document_library_catalog(self):
         with self.get("/api/documents") as response:
             catalog = json.load(response)
