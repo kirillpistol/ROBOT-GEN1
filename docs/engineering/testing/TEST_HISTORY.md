@@ -135,3 +135,27 @@ Software checks PASS for the stated scope; container execution and other GRESS g
 The supplied log contains earlier attempts to enter expected output as PowerShell commands. These unrelated shell errors preceded the successful build and test run. The later result used the network-isolated container without the additional read-only root filesystem or temporary filesystem flags. Exact checkout commit and explicit process exit code were not captured; the transcript is not a reproducible provenance attestation. JavaScript tests and the separate fixed regression CLI were not executed as separate suites in this transcript.
 
 This record supplements QA-014 and documents successful owner-reported container execution for local software QA. It does not establish GreenSim integration, model inference, hardware compatibility, field readiness or regulatory approval.
+
+## QA-016 — Fixed QA recording integrity
+
+- Candidate commit: `4cb38314cc81854e28060daf2256417f950d45f7`.
+- Verified local inputs against GitHub: all three changed files matched; unchanged baseline reused from previous QA work.
+- Environment: Linux x86_64, Python 3.12.16, Node.js v24.24.0.
+- The seven bundled JSON fixtures represent fictional software test-session event logs, not simulation captures. No external files, sensors or simulators were connected.
+- Container execution of this change: NOT RUN.
+
+| Suite | Start UTC | Duration (s) | Exit | Result |
+|---|---|---:|---:|---|
+| Python suite | 2026-12-26T13:16:27.305+00:00 | 1.2 | 0 | 113/113 PASS |
+| JavaScript suite | 2026-12-26T13:16:28.506+00:00 | 0.554 | 0 | 26/26 PASS |
+| Fixed regression | 2026-12-26T13:16:29.061+00:00 | 0.04 | 0 | 8/8 cases PASS; 32/32 checks PASS |
+| Recording fixtures | 2026-12-26T13:16:29.101+00:00 | 0.045 | 0 | 7/7 expected fixture dispositions |
+
+| Suite | Captured stdout SHA-256 | Captured stderr SHA-256 |
+|---|---|---|
+| Python suite | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | `e570f77f7d574e23a2aeb6cd6cb84a1c94b5d34880056ae13f461241b2195595` |
+| JavaScript suite | `6095ddfa063d6581da97ad57639d46036e606c1312234c7c2b169aaea978e358` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| Fixed regression | `2310118ce8f5754ab32e3bc0c4c2c6beedaf000a387a0e308909a88ffcf6b06b` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| Recording fixtures | `c62940e0b50cbff50f814ff2e182b795e016ccf4060bfa850dd4122c6e531f59` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+The new checks are software QA evidence only. Independent review, actual simulation data validation, and physical testing remain outside this run.
