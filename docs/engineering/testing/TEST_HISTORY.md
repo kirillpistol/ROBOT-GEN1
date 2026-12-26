@@ -159,3 +159,16 @@ This record supplements QA-014 and documents successful owner-reported container
 | Recording fixtures | `c62940e0b50cbff50f814ff2e182b795e016ccf4060bfa850dd4122c6e531f59` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
 The new checks are software QA evidence only. Independent review, actual simulation data validation, and physical testing remain outside this run.
+
+## QA-017 — Shared-link static page regression
+
+- Candidate commit: `57d340355953f3f6ad41bf8fbcbab8c132f91b4b`.
+- Both changed files matched the GitHub candidate. The existing software baseline was reused.
+- Environment: Linux x86_64, Python 3.12.16.
+- Python suite started 2026-12-26T13:27:34.112+00:00; duration 1.729s; exit 0; 115/115 PASS.
+- Captured stdout SHA-256: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
+- Captured stderr SHA-256: `1872d825acf7ff44ce0d66e87c0b4087a8f91a303f525eea31a7fd25060ebff4`.
+
+Regression cases cover the exact shared-link suffix on the nine static pages,
+unknown paths, and unchanged API query validation. The server remains
+loopback-only. No container, external simulator or hardware was run as part of this check.
