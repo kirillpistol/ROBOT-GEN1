@@ -30,15 +30,18 @@ class Handler(BaseHTTPRequestHandler):
         return self.headers.get("Host") in {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 
     def do_GET(self):
+        # Shared chat links may append this exact tracking suffix to static pages.
+        # Keep API request paths and their strict query checks unchanged.
+        page_path = self.path.removesuffix("?utm_source=chatgpt.com")
         if not self.valid_host():
             self.send_content(403, {"error": "Local demo host required"})
-        elif self.path == "/robot-status":
+        elif page_path == "/robot-status":
             self.send_content(200, (ROOT / "web/robot-status.html").read_bytes(),
                               "text/html; charset=utf-8")
-        elif self.path == "/dashboard":
+        elif page_path == "/dashboard":
             self.send_content(200, (ROOT / "web/dashboard.html").read_bytes(),
                               "text/html; charset=utf-8")
-        elif self.path == "/documentation":
+        elif page_path == "/documentation":
             self.send_content(200, (ROOT / "web/documentation.html").read_bytes(),
                               "text/html; charset=utf-8")
         elif self.path == "/api/documents":
@@ -53,19 +56,19 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_content(400, {"error": "Invalid document selection"})
             except OSError:
                 self.send_content(404, {"error": "Bundled document unavailable"})
-        elif self.path == "/":
+        elif page_path == "/":
             self.send_content(200, (ROOT / "web/index.html").read_bytes(), "text/html; charset=utf-8")
-        elif self.path == "/startup":
+        elif page_path == "/startup":
             self.send_content(200, (ROOT / "web/startup.html").read_bytes(), "text/html; charset=utf-8")
-        elif self.path == "/samples":
+        elif page_path == "/samples":
             self.send_content(200, (ROOT / "web/samples.html").read_bytes(),
                               "text/html; charset=utf-8")
-        elif self.path == "/fire-docs-qa":
+        elif page_path == "/fire-docs-qa":
             self.send_content(200, (ROOT / "web/fire-docs-qa.html").read_bytes(),
                               "text/html; charset=utf-8")
         elif self.path == "/api/fire-docs-qa":
             self.send_content(200, run_regression())
-        elif self.path == "/fire-docs":
+        elif page_path == "/fire-docs":
             self.send_content(200, (ROOT / "web/fire-docs.html").read_bytes(),
                               "text/html; charset=utf-8")
         elif urlsplit(self.path).path == "/api/fire-docs-demo":
@@ -77,7 +80,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_content(200, evaluate_all() if case == "all" else evaluate_case(case))
             except ValueError:
                 self.send_content(400, {"error": "Invalid fictional documentation case"})
-        elif self.path == "/history":
+        elif page_path == "/history":
             self.send_content(200, (ROOT / "web/history.html").read_bytes(),
                               "text/html; charset=utf-8")
         elif self.path == "/training-history.js":
