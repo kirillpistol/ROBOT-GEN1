@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-gen1"
+version = "0.1.0"
+description = "GreenVLA inference and GreenSim integration foundation"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Kirill Pistol" }]
+dependencies = [
+  "numpy>=1.26,<3",
+  "msgpack>=1.0.8,<2",
+  "websockets>=12,<16",
+  "pydantic>=2.7,<3",
+  "pydantic-settings>=2.2,<3",
+]
+
+[project.optional-dependencies]
+greenvla = ["torch>=2.4", "transformers>=4.45"]
+test = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
