@@ -116,3 +116,22 @@ Software checks PASS for the stated GEN1 scope; independent review and other GRE
 | Fixed regression | `e47eade3a6d64de6251fc5751e3039413d592001e18482773e98c42a15a1fb20` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
 Software checks PASS for the stated scope; container execution and other GRESS gates remain unverified.
+
+## QA-015 — Owner-reported Windows Docker QA run
+
+- Report date: 2026-12-26.
+- Evidence: owner-supplied PowerShell transcript, reviewed after upload. The run was not independently executed or witnessed by the reviewer.
+- Environment reported in the preceding setup transcript: Windows amd64, Ubuntu under WSL 2, Docker Desktop 4.103.0, Docker Engine 29.10.2 (Linux amd64).
+- Build command: `docker build -f Dockerfile.qa -t robot-gen1-qa .`.
+- Test command: `docker run --rm --network none robot-gen1-qa`.
+- Image manifest list digest shown by the build: `sha256:8436910553172f35e6c099f33e5b3385770e0b8cb06589d3fd47472c32c731ab`.
+- Supplied transcript SHA-256: `d44228380efcb32dcbdcc0918491ab70833e745c14c92871c9417731c1a7660b`.
+
+| Check | Observed result | Duration |
+|---|---|---:|
+| Image build | 12/12 steps finished; cached copy stages | 0.7 s |
+| Python unittest | 102/102 PASS; final OK | 0.840 s |
+
+The supplied log contains earlier attempts to enter expected output as PowerShell commands. These unrelated shell errors preceded the successful build and test run. The later result used the network-isolated container without the additional read-only root filesystem or temporary filesystem flags. Exact checkout commit and explicit process exit code were not captured; the transcript is not a reproducible provenance attestation. JavaScript tests and the separate fixed regression CLI were not executed as separate suites in this transcript.
+
+This record supplements QA-014 and documents successful owner-reported container execution for local software QA. It does not establish GreenSim integration, model inference, hardware compatibility, field readiness or regulatory approval.
